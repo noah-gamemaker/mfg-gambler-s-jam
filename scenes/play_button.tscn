@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3csotbkmre35"]
+
+[node name="PlayButton" type="Button" unique_id=1712757947]
+custom_minimum_size = Vector2(300, 100)
+text = "Play
+"
