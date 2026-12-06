@@ -1,63 +1,18 @@
 [gd_scene format=3 uid="uid://gcg6dw0clbrk"]
 
-[ext_resource type="Script" uid="uid://b8tpnxwu4117j" path="res://scripts/path.gd" id="1_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://b28v6nlems6o4" path="res://scenes/track_1.tscn" id="1_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://rgfctlbokvln" path="res://scenes/racer.tscn" id="1_o5qli"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="2_0wfyh"]
-[ext_resource type="Script" uid="uid://cdnn4a6dwud7r" path="res://scripts/node_2d.gd" id="2_sugp2"]
-
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_d0u6y"]
-vertices = PackedVector2Array(822.3281, 279.03906, 887.59375, 178.24219, 866.6172, 420.4297, 749.89844, 154.24219, 737.4375, 49.117188, 653.2969, 393.85156, 648.4375, 488.0078, 390.46094, 138.88281, 345.77344, 62.859375, 183.39063, 198.17969, 259, 216.71094, 169.22656, 304.85156, 243.57031, 299.39844, 237.95313, 491.9297, 297.89063, 411.3125)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(1, 0, 3, 4), PackedInt32Array(5, 0, 2, 6), PackedInt32Array(4, 3, 7, 8), PackedInt32Array(9, 8, 7, 10), PackedInt32Array(11, 9, 10, 12), PackedInt32Array(13, 11, 12, 14), PackedInt32Array(6, 13, 14, 5)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(174, 193, 342, 53, 741, 39, 898, 174, 876, 428, 650, 498, 231, 502, 159, 306, 254, 298, 304, 401, 650, 384, 809, 276, 744, 164, 393, 149, 268, 223, 254, 298, 159, 306)])
 
 [node name="Main" type="Node" unique_id=1821139247]
 
-[node name="Path" type="Node" parent="." unique_id=1157699886]
-script = ExtResource("1_jyhfs")
+[node name="Track1" parent="." unique_id=1394211933 instance=ExtResource("1_0wfyh")]
 
-[node name="Marker2D" type="Marker2D" parent="Path" unique_id=60156684]
-position = Vector2(321, 106)
-
-[node name="Marker2D2" type="Marker2D" parent="Path" unique_id=1164555990]
-position = Vector2(689, 100)
-
-[node name="Marker2D3" type="Marker2D" parent="Path" unique_id=1091940077]
-position = Vector2(808, 233)
-
-[node name="Marker2D4" type="Marker2D" parent="Path" unique_id=1026955086]
-position = Vector2(795, 341)
-
-[node name="Marker2D5" type="Marker2D" parent="Path" unique_id=449673669]
-position = Vector2(604, 444)
-
-[node name="Marker2D6" type="Marker2D" parent="Path" unique_id=1009723715]
-position = Vector2(221, 446)
-
-[node name="Marker2D7" type="Marker2D" parent="Path" unique_id=1410146566]
-position = Vector2(163, 303)
-
-[node name="Marker2D8" type="Marker2D" parent="Path" unique_id=605192001]
-position = Vector2(176, 208)
-
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=615619690]
-position = Vector2(-47, 1)
-navigation_polygon = SubResource("NavigationPolygon_d0u6y")
-
-[node name="Racer" parent="." unique_id=1588336599 node_paths=PackedStringArray("movement_target", "path") instance=ExtResource("1_o5qli")]
-position = Vector2(230, 187)
+[node name="Racer" parent="." unique_id=1588336599 node_paths=PackedStringArray("path") instance=ExtResource("1_o5qli")]
+position = Vector2(167, 112)
 movement_speed = 59.0
-movement_target = NodePath("../Node2D")
-path = NodePath("../Path")
+path = NodePath("../Track1")
 
-[node name="Racer2" parent="." unique_id=1704712888 node_paths=PackedStringArray("movement_target", "path") instance=ExtResource("1_o5qli")]
-position = Vector2(196, 192)
+[node name="Racer2" parent="." unique_id=1704712888 node_paths=PackedStringArray("path") instance=ExtResource("1_o5qli")]
+position = Vector2(128, 103)
 movement_speed = 100.0
-movement_target = NodePath("../Node2D")
-path = NodePath("../Path")
-
-[node name="Node2D" type="Node2D" parent="." unique_id=434069482]
-scale = Vector2(0.2, 0.2)
-script = ExtResource("2_sugp2")
-
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1308248982]
-texture = ExtResource("2_0wfyh")
+path = NodePath("../Track1")

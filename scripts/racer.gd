@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 @export var movement_speed: float = 800.0
-@export var movement_target: Node2D
 @export var current_waypoint: int = -1
 
 @export var path: Node
