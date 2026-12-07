@@ -3,9 +3,12 @@ extends CharacterBody2D
 @export var movement_speed: float = 800.0
 @export var current_waypoint: int = 0
 
+@export var animated_sprite_2d: AnimatedSprite2D
 @export var path: Node
 @export var navigation_agent_2d: NavigationAgent2D
 @export var recalc_timer: Timer
+
+var target_position: Vector2 = global_position
 
 func _ready() -> void:
 	recalc_timer.timeout.connect(_on_recalc_timer_timeout)
@@ -16,16 +19,11 @@ func _ready() -> void:
 	call_deferred("actor_setup")
 
 func _physics_process(delta: float) -> void:
-	if navigation_agent_2d.is_navigation_finished():
-		current_waypoint += 1
-		if current_waypoint >= path.waypoints.size():
-			current_waypoint = 0
-		_on_recalc_timer_timeout()
-	
 	var cur_agent_pos = global_position
 	var next_path_pos = navigation_agent_2d.get_next_path_position()
 	
-	look_at(position + velocity)
+	
+	animated_sprite_2d.flip_h = velocity.x < 0.0
 	
 	var target_velocity = cur_agent_pos.direction_to(next_path_pos) * movement_speed
 	velocity = lerp(velocity, target_velocity, 1.0 - exp(-3.0 * delta))
@@ -40,3 +38,10 @@ func set_target_position(target_position: Vector2) -> void:
 
 func _on_recalc_timer_timeout() -> void:
 	set_target_position(path.waypoints[current_waypoint].position)
+
+func next_waypoint(waypoint: Area2D) -> void:
+	if waypoint == path.waypoints[current_waypoint]:
+		current_waypoint += 1
+		if current_waypoint >= path.waypoints.size():
+			current_waypoint = 0
+		_on_recalc_timer_timeout()

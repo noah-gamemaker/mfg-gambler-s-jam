@@ -1,23 +1,45 @@
 [gd_scene format=3 uid="uid://rgfctlbokvln"]
 
-[ext_resource type="Texture2D" uid="uid://da3is4i70v0xa" path="res://assets/sRacer.png" id="1_dd78r"]
 [ext_resource type="Script" uid="uid://cisyighd1310q" path="res://scripts/racer.gd" id="1_lacpj"]
+[ext_resource type="Texture2D" uid="uid://slx2u50g6efv" path="res://assets/sRacer_strip2.png" id="2_lacpj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gq0vh"]
+atlas = ExtResource("2_lacpj")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwnh1"]
+atlas = ExtResource("2_lacpj")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gq0vh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwnh1")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 8.0
 height = 24.0
 
-[node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("navigation_agent_2d", "recalc_timer")]
+[node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "navigation_agent_2d", "recalc_timer") groups=["Racer"]]
 motion_mode = 1
 script = ExtResource("1_lacpj")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
 navigation_agent_2d = NodePath("NavigationAgent2D")
 recalc_timer = NodePath("RecalcTimer")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=18762929]
-texture = ExtResource("1_dd78r")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11262606]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
-rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1017130415]

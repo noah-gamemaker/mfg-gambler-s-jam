@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dvs2hh0pnl2se"]
+
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_d3b20"]
+
+[node name="BettingMenu" type="Control" unique_id=109281845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_d3b20")

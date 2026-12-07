@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://gcg6dw0clbrk"]
+
+[ext_resource type="PackedScene" uid="uid://b28v6nlems6o4" path="res://scenes/track_1.tscn" id="1_qhjtg"]
+[ext_resource type="PackedScene" uid="uid://rgfctlbokvln" path="res://scenes/racer.tscn" id="2_hsvd5"]
+
+[node name="RaceView" type="Node" unique_id=1821139247]
+
+[node name="Track1" parent="." unique_id=1394211933 instance=ExtResource("1_qhjtg")]
+
+[node name="Racer" parent="." unique_id=1588336599 node_paths=PackedStringArray("path") instance=ExtResource("2_hsvd5")]
+position = Vector2(167, 112)
+movement_speed = 59.0
+path = NodePath("../Track1")
+
+[node name="Racer2" parent="." unique_id=1704712888 node_paths=PackedStringArray("path") instance=ExtResource("2_hsvd5")]
+position = Vector2(128, 103)
+movement_speed = 100.0
+path = NodePath("../Track1")
