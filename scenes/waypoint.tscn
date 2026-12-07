@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cih5iflksag74" path="res://scripts/waypoint.gd" id="1_omn23"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 25.0
+radius = 62.0
 
 [node name="Waypoint" type="Area2D" unique_id=1691725619]
 script = ExtResource("1_omn23")

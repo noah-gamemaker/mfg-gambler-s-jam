@@ -38,6 +38,8 @@ recalc_timer = NodePath("RecalcTimer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11262606]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.7882876
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
 shape = SubResource("CapsuleShape2D_g4v7s")
@@ -50,4 +52,4 @@ wait_time = 0.1
 autostart = true
 
 [node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=706375203]
-radius = 11.69
+radius = 109.36

@@ -10,7 +10,7 @@ polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6), Packe
 outlines = Array[PackedVector2Array]([PackedVector2Array(120, 18, 100, 47, 63, 212, 61, 288, 100, 396, 174, 466, 270, 501, 379, 516, 569, 515, 736, 488, 809, 456, 881, 384, 932, 288, 944, 188, 902, 97, 828, 54, 753, 29, 638, 14, 448, 13, 339, 14, 173, 5), PackedVector2Array(204, 129, 392, 135, 562, 127, 695, 140, 813, 183, 816, 241, 777, 319, 708, 369, 548, 396, 336, 386, 204, 342, 182, 262)])
 
 [node name="Track1" type="Node2D" unique_id=1394211933 node_paths=PackedStringArray("path")]
-modulate = Color(1, 0, 1, 1)
+modulate = Color(0.33767557, 0.33767557, 0.33767557, 1)
 script = ExtResource("1_t8wrf")
 path = NodePath("Path")
 
@@ -24,10 +24,10 @@ navigation_polygon = SubResource("NavigationPolygon_d7nbx")
 [node name="Path" type="Node" parent="." unique_id=1399851654]
 
 [node name="Waypoint" parent="Path" unique_id=1691725619 instance=ExtResource("3_ew8bl")]
-position = Vector2(170, 75)
+position = Vector2(162, 75)
 
 [node name="Waypoint2" parent="Path" unique_id=1384785616 instance=ExtResource("3_ew8bl")]
-position = Vector2(725, 80)
+position = Vector2(735, 86)
 
 [node name="Waypoint3" parent="Path" unique_id=1694196721 instance=ExtResource("3_ew8bl")]
 position = Vector2(873, 167)
