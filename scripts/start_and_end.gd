@@ -11,7 +11,7 @@ func _ready() -> void:
 		new_racer.global_position = global_position
 		race_view.add_child.call_deferred(new_racer)
 		new_racer.track = track_1
-		new_racer.movement_speed = randf_range(70.0, 180.0)
+		#new_racer.movement_speed = randf_range(30.0, 120.0)
 
 func _on_body_entered(body: Node2D):
 	if body.is_in_group("Racer"):

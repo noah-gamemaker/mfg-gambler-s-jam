@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b2vxuhh28d5xu"]
+
+[ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scenes/carousel_container.gd" id="1_k4f7s"]
+
+[node name="CarouselContainer" type="Node2D" unique_id=1955796849]
+script = ExtResource("1_k4f7s")

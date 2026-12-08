@@ -29,6 +29,7 @@ animations = [{
 radius = 7.0
 
 [node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "navigation_agent_2d", "recalc_timer") groups=["Racer"]]
+y_sort_enabled = true
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_lacpj")
@@ -40,8 +41,10 @@ recalc_timer = NodePath("RecalcTimer")
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.7882876
+offset = Vector2(-1, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
+position = Vector2(0, -11)
 shape = SubResource("CircleShape2D_lacpj")
 
 [node name="RecalcTimer" type="Timer" parent="." unique_id=1262599260]
@@ -55,6 +58,5 @@ neighbor_distance = 100.0
 max_neighbors = 50
 max_speed = 200.0
 avoidance_priority = 0.0
-debug_enabled = true
 
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

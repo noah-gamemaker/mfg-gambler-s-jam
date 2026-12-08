@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-@export var movement_speed: float = 200.0
-@export var clamp_distance: float = 200.0
-@export var clamp_distance_increase: float = 20.0
+@export var movement_speed: float = randf_range(30.0, 120.0)
+@export var clamp_distance: float = 500.0
+@export var clamp_distance_increase: float = 70.0
 
 @export var current_waypoint: int = 1
 var track: Node
@@ -26,6 +26,9 @@ func _ready() -> void:
 	call_deferred("actor_setup")
 
 func _physics_process(delta: float) -> void:
+	movement_speed += randf_range(-5, 5)
+	movement_speed = clamp(movement_speed, 30.0, 120.0)
+	
 	var next_path_pos = navigation_agent_2d.get_next_path_position()
 	
 	target_position_mod.x += randf_range(-clamp_distance_increase/2, clamp_distance_increase/2)
