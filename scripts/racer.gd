@@ -1,13 +1,12 @@
 extends CharacterBody2D
 
-@export var movement_speed: float = 800.0
+@export var movement_speed: float = 200.0
 @export var clamp_distance: float = 200.0
 @export var clamp_distance_increase: float = 20.0
 
-@export var current_waypoint: int = 0
-
+@export var current_waypoint: int = 1
+var track: Node
 @export var animated_sprite_2d: AnimatedSprite2D
-@export var path: Node
 @export var navigation_agent_2d: NavigationAgent2D
 @export var recalc_timer: Timer
 
@@ -35,22 +34,30 @@ func _physics_process(delta: float) -> void:
 	animated_sprite_2d.flip_h = velocity.x < 0.0
 	
 	var target_velocity = global_position.direction_to(next_path_pos) * movement_speed
-	velocity = lerp(velocity, target_velocity, 1.0 - exp(-3.0 * delta))
-	move_and_slide()
+	var intended_velocity = lerp(velocity, target_velocity, 1.0 - exp(-3.0 * delta))
+	navigation_agent_2d.set_velocity(intended_velocity)
 
 func actor_setup() -> void:
 	await get_tree().physics_frame
-	set_target_position(path.waypoints[current_waypoint].position)
+	set_target_position(track.waypoints[current_waypoint].position)
 
 func set_target_position(target_position: Vector2) -> void:
 	navigation_agent_2d.target_position = target_position
 
 func _on_recalc_timer_timeout() -> void:
-	set_target_position(path.waypoints[current_waypoint].position+target_position_mod)
+	set_target_position(track.waypoints[current_waypoint].position+target_position_mod)
 
 func next_waypoint(waypoint: Area2D) -> void:
-	if waypoint == path.waypoints[current_waypoint]:
-		current_waypoint += 1
-		if current_waypoint >= path.waypoints.size():
-			current_waypoint = 0
-		_on_recalc_timer_timeout()
+	if waypoint == track.waypoints[current_waypoint]:
+		if waypoint.is_in_group("Finish Waypoint"):
+			Global.is_race_finished = true
+		else:
+			current_waypoint += 1
+			if current_waypoint >= track.waypoints.size():
+				current_waypoint = 0
+			_on_recalc_timer_timeout()
+
+
+func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
+	velocity = safe_velocity
+	move_and_slide()

@@ -6,6 +6,7 @@
 radius = 62.0
 
 [node name="Waypoint" type="Area2D" unique_id=1691725619]
+collision_mask = 2
 script = ExtResource("1_omn23")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1552802950]

@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://g0v5ldmk2qxh" path="res://scripts/tracks.gd" id="1_t8wrf"]
 [ext_resource type="Texture2D" uid="uid://bgqqlt4epcqtl" path="res://assets/sTrack1.png" id="2_ew8bl"]
 [ext_resource type="PackedScene" uid="uid://cfii3iphq0c1l" path="res://scenes/waypoint.tscn" id="3_ew8bl"]
+[ext_resource type="Script" uid="uid://253fihtcnsn1" path="res://scripts/start_and_end.gd" id="4_d7nbx"]
+[ext_resource type="PackedScene" uid="uid://rgfctlbokvln" path="res://scenes/racer.tscn" id="5_n0wxp"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_d7nbx"]
 vertices = PackedVector2Array(894.2422, 104.0625, 933.72656, 189.60938, 922.28906, 284.96094, 872.8672, 377.97656, 826.1172, 243.11719, 822.6406, 175.86719, 823.8594, 63.15625, 750.75, 38.789063, 697.22656, 130.17188, 637.28906, 23.992188, 562.25, 116.97656, 448.03125, 23, 338.77344, 24, 391.84375, 124.99219, 195.5625, 118.72656, 173.90625, 15.0625, 109.328125, 51.070313, 126.07031, 26.796875, 784.85156, 325.65625, 803.2578, 447.59375, 711.96875, 378.46875, 733.1406, 478.32813, 568.1719, 505, 548.60156, 406.03906, 379.67188, 505.9922, 334.14844, 395.92188, 272.4297, 491.22656, 195.77344, 349.79688, 179.34375, 457.28906, 108.609375, 390.3828, 171.78125, 262.53125, 71.03906, 286.3672, 72.96875, 213.22656)
@@ -23,8 +25,10 @@ navigation_polygon = SubResource("NavigationPolygon_d7nbx")
 
 [node name="Path" type="Node" parent="." unique_id=1399851654]
 
-[node name="Waypoint" parent="Path" unique_id=1691725619 instance=ExtResource("3_ew8bl")]
+[node name="StartAndEnd" parent="Path" unique_id=1691725619 groups=["Finish Waypoint"] instance=ExtResource("3_ew8bl")]
 position = Vector2(162, 75)
+script = ExtResource("4_d7nbx")
+racer_scene = ExtResource("5_n0wxp")
 
 [node name="Waypoint2" parent="Path" unique_id=1384785616 instance=ExtResource("3_ew8bl")]
 position = Vector2(735, 86)

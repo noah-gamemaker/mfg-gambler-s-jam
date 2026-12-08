@@ -25,11 +25,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 8.0
-height = 24.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_lacpj"]
+radius = 7.0
 
 [node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "navigation_agent_2d", "recalc_timer") groups=["Racer"]]
+collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_lacpj")
 animated_sprite_2d = NodePath("AnimatedSprite2D")
@@ -42,14 +42,19 @@ autoplay = "default"
 frame_progress = 0.7882876
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
-shape = SubResource("CapsuleShape2D_g4v7s")
-
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1017130415]
-debug_enabled = true
+shape = SubResource("CircleShape2D_lacpj")
 
 [node name="RecalcTimer" type="Timer" parent="." unique_id=1262599260]
 wait_time = 0.1
 autostart = true
 
-[node name="NavigationObstacle2D" type="NavigationObstacle2D" parent="." unique_id=706375203]
-radius = 109.36
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1017130415]
+avoidance_enabled = true
+radius = 7.0
+neighbor_distance = 100.0
+max_neighbors = 50
+max_speed = 200.0
+avoidance_priority = 0.0
+debug_enabled = true
+
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
