@@ -5,3 +5,6 @@
 [node name="RaceView" type="Node" unique_id=1821139247]
 
 [node name="Track1" parent="." unique_id=1394211933 instance=ExtResource("1_qhjtg")]
+
+[node name="YSort" type="Node2D" parent="." unique_id=801573366]
+y_sort_enabled = true

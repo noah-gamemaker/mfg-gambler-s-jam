@@ -9,6 +9,10 @@ var track: Node
 @export var animated_sprite_2d: AnimatedSprite2D
 @export var navigation_agent_2d: NavigationAgent2D
 @export var recalc_timer: Timer
+@export var bet_amount_label: RichTextLabel
+
+var bet_amount: int = 0
+var colour: Color = Color.WHITE
 
 var target_position_mod: Vector2 = Vector2.ZERO:
 	set = set_target_position_mod
@@ -18,6 +22,12 @@ func set_target_position_mod(value: Vector2) -> void:
 	target_position_mod.y = clamp(value.y, -clamp_distance/2, clamp_distance/2)
 
 func _ready() -> void:
+	animated_sprite_2d.modulate = colour
+	if bet_amount > 0:
+		bet_amount_label.text = str("[wave]", bet_amount, "$")
+	else:
+		bet_amount_label.queue_free()
+	
 	recalc_timer.timeout.connect(_on_recalc_timer_timeout)
 	
 	navigation_agent_2d.path_desired_distance = 4.0

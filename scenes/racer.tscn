@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cisyighd1310q" path="res://scripts/racer.gd" id="1_lacpj"]
 [ext_resource type="Texture2D" uid="uid://slx2u50g6efv" path="res://assets/sRacer_strip2.png" id="2_lacpj"]
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="3_lwnh1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gq0vh"]
 atlas = ExtResource("2_lacpj")
@@ -28,24 +29,20 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_lacpj"]
 radius = 7.0
 
-[node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "navigation_agent_2d", "recalc_timer") groups=["Racer"]]
-y_sort_enabled = true
+[node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "navigation_agent_2d", "recalc_timer", "bet_amount_label") groups=["Racer"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_lacpj")
 animated_sprite_2d = NodePath("AnimatedSprite2D")
 navigation_agent_2d = NodePath("NavigationAgent2D")
 recalc_timer = NodePath("RecalcTimer")
+bet_amount_label = NodePath("BetAmount")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11262606]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.7882876
 offset = Vector2(-1, -12)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
-position = Vector2(0, -11)
-shape = SubResource("CircleShape2D_lacpj")
 
 [node name="RecalcTimer" type="Timer" parent="." unique_id=1262599260]
 wait_time = 0.1
@@ -58,5 +55,22 @@ neighbor_distance = 100.0
 max_neighbors = 50
 max_speed = 200.0
 avoidance_priority = 0.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
+position = Vector2(0, -11)
+shape = SubResource("CircleShape2D_lacpj")
+
+[node name="BetAmount" type="RichTextLabel" parent="." unique_id=880864559]
+offset_left = -17.0
+offset_top = -53.0
+offset_right = 23.0
+offset_bottom = -13.0
+theme = ExtResource("3_lwnh1")
+bbcode_enabled = true
+text = "0$"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

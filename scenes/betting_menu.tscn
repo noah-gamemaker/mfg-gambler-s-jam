@@ -6,6 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="3_nl8fo"]
 [ext_resource type="Script" uid="uid://c63b12j1b662w" path="res://scripts/button_l.gd" id="4_nl8fo"]
 [ext_resource type="Script" uid="uid://bl7v0cd51hw70" path="res://scripts/button_r.gd" id="5_omkuj"]
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="7_u6lju"]
+[ext_resource type="Script" uid="uid://e6mx0vsluwsm" path="res://scripts/crank_button.gd" id="8_lbtb7"]
+[ext_resource type="Script" uid="uid://ci8qqclgvcyyx" path="res://scripts/start_race_button.gd" id="9_hd0s8"]
+[ext_resource type="Script" uid="uid://wlav48551xrr" path="res://scripts/crank_down_button.gd" id="9_jpcc4"]
+[ext_resource type="Script" uid="uid://ddcx8ec8y3kdw" path="res://scripts/bet_amount_label.gd" id="10_2degp"]
 
 [node name="BettingMenu" type="Node2D" unique_id=1449966170]
 
@@ -66,15 +71,63 @@ icon_alignment = 1
 script = ExtResource("5_omkuj")
 carousel_container = NodePath("../Control/CarouselContainer")
 
-[node name="Crank" type="Button" parent="." unique_id=2133404181]
+[node name="Crank" type="Button" parent="." unique_id=2133404181 node_paths=PackedStringArray("carousel_container")]
 z_index = 100
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 829.0
+offset_top = 393.0
+offset_right = 947.0
+offset_bottom = 441.0
+theme = ExtResource("7_u6lju")
+text = "Crank Up"
+script = ExtResource("8_lbtb7")
+carousel_container = NodePath("../Control/CarouselContainer")
+
+[node name="CrankDown" type="Button" parent="." unique_id=1175180455 node_paths=PackedStringArray("carousel_container")]
+z_index = 100
+offset_left = 796.0
+offset_top = 471.0
+offset_right = 946.0
+offset_bottom = 519.0
+theme = ExtResource("7_u6lju")
+text = "Crank Down"
+script = ExtResource("9_jpcc4")
+carousel_container = NodePath("../Control/CarouselContainer")
 
 [node name="StartRace" type="Button" parent="." unique_id=1464355726]
 z_index = 100
-offset_right = 8.0
-offset_bottom = 8.0
+offset_left = 871.0
+offset_top = 332.0
+offset_right = 943.0
+offset_bottom = 380.0
+theme = ExtResource("7_u6lju")
+text = "Race!"
+script = ExtResource("9_hd0s8")
+
+[node name="BetAmount" type="RichTextLabel" parent="." unique_id=847324028 node_paths=PackedStringArray("carousel_container")]
+z_index = 100
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 366.0
+offset_top = 407.0
+offset_right = 679.0
+offset_bottom = 511.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_u6lju")
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+text = "[wave]0$ Bet"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("10_2degp")
+carousel_container = NodePath("../Control/CarouselContainer")
 
 [connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
 [connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]
+[connection signal="pressed" from="Crank" to="Crank" method="_on_pressed"]
+[connection signal="pressed" from="CrankDown" to="CrankDown" method="_on_pressed"]
+[connection signal="pressed" from="StartRace" to="StartRace" method="_on_pressed"]

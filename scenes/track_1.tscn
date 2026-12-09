@@ -25,11 +25,11 @@ navigation_polygon = SubResource("NavigationPolygon_d7nbx")
 
 [node name="Path" type="Node" parent="." unique_id=1399851654]
 
-[node name="StartAndEnd" parent="Path" unique_id=1691725619 groups=["Finish Waypoint"] instance=ExtResource("3_ew8bl")]
+[node name="StartAndEnd" parent="Path" unique_id=1691725619 node_paths=PackedStringArray("track_1") groups=["Finish Waypoint"] instance=ExtResource("3_ew8bl")]
 position = Vector2(162, 75)
 script = ExtResource("4_d7nbx")
 racer_scene = ExtResource("5_n0wxp")
-racer_amount = 16
+track_1 = NodePath("../..")
 
 [node name="Waypoint2" parent="Path" unique_id=1384785616 instance=ExtResource("3_ew8bl")]
 position = Vector2(735, 86)
