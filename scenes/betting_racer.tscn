@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://clxhu3mqg6bf7"]
+
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="1_kgfqx"]
+
+[node name="Container" type="Container" unique_id=417269880]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927530691]
+texture = ExtResource("1_kgfqx")

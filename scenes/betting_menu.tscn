@@ -1,125 +1,101 @@
-[gd_scene format=3 uid="uid://dvs2hh0pnl2se"]
+[gd_scene format=3 uid="uid://co10dqw8l60fw"]
 
-[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_d3b20"]
-[ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scenes/carousel_container.gd" id="2_lheyw"]
+[ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scripts/carousel_container.gd" id="2_lheyw"]
+[ext_resource type="PackedScene" uid="uid://clxhu3mqg6bf7" path="res://scenes/betting_racer.tscn" id="3_lheyw"]
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="3_nl8fo"]
+[ext_resource type="Script" uid="uid://c63b12j1b662w" path="res://scenes/button_l.gd" id="4_nl8fo"]
+[ext_resource type="Script" uid="uid://bl7v0cd51hw70" path="res://scenes/button_r.gd" id="5_omkuj"]
 
-[node name="BettingMenu" type="Control" unique_id=109281845]
+[node name="BettingMenu" type="Node2D" unique_id=1449966170]
+
+[node name="Control" type="Control" parent="." unique_id=414928907]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("1_d3b20")
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(480, 270)
 
-[node name="CarouselContainer" type="Node2D" parent="." unique_id=1846455090 node_paths=PackedStringArray("position_offset_node")]
+[node name="CarouselContainer" type="Node2D" parent="Control" unique_id=343884681 node_paths=PackedStringArray("position_offset_node")]
 script = ExtResource("2_lheyw")
-scale_min = 0.01
-selected_index = 4
+spacing = 520.0
 position_offset_node = NodePath("Control")
 metadata/_custom_type_script = "uid://bdcl5wd3acr3v"
 
-[node name="Control" type="Control" parent="CarouselContainer" unique_id=1216753166]
+[node name="Control" type="Control" parent="Control/CarouselContainer" unique_id=90824359]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -370.0
-offset_right = -330.00018
+offset_left = -1.9073486e-05
+offset_right = 39.99998
 offset_bottom = 40.0
-offset_transform_enabled = true
-offset_transform_position = Vector2(490, 270)
 
-[node name="Panel3" type="Panel" parent="CarouselContainer/Control" unique_id=1782265631]
-modulate = Color(1, 1, 1, 0)
-z_index = -4
+[node name="Container" parent="Control/CarouselContainer/Control" unique_id=417269880 instance=ExtResource("3_lheyw")]
+z_index = 1
 layout_mode = 0
-offset_left = 110.0
-offset_top = -20.0
-offset_right = 150.0
-offset_bottom = 20.0
-scale = Vector2(0.01, 0.01)
+offset_left = -19.99998
+offset_top = -19.99998
+offset_right = 20.00002
+offset_bottom = 20.00002
 pivot_offset = Vector2(20, 20)
-mouse_filter = 2
+focus_mode = 2
+mouse_filter = 0
 
-[node name="Panel4" type="Panel" parent="CarouselContainer/Control" unique_id=1881811451]
-modulate = Color(1, 1, 1, 0)
-z_index = -3
-layout_mode = 0
-offset_left = 170.0
-offset_top = -20.0
-offset_right = 210.0
-offset_bottom = 20.0
-scale = Vector2(0.25, 0.25)
-pivot_offset = Vector2(20, 20)
-mouse_filter = 2
-
-[node name="Panel5" type="Panel" parent="CarouselContainer/Control" unique_id=823881585]
-modulate = Color(1, 1, 1, 0.3)
-z_index = -2
-layout_mode = 0
-offset_left = 230.0
-offset_top = -20.0
-offset_right = 270.0
-offset_bottom = 20.0
-scale = Vector2(0.5, 0.5)
-pivot_offset = Vector2(20, 20)
-mouse_filter = 2
-
-[node name="Panel6" type="Panel" parent="CarouselContainer/Control" unique_id=26047384]
+[node name="Container2" parent="Control/CarouselContainer/Control" unique_id=373039982 instance=ExtResource("3_lheyw")]
 modulate = Color(1, 1, 1, 0.65000004)
 z_index = -1
 layout_mode = 0
-offset_left = 290.0
+offset_left = 540.0
 offset_top = -20.0
-offset_right = 330.0
+offset_right = 579.99994
 offset_bottom = 20.0
 scale = Vector2(0.75, 0.75)
-pivot_offset = Vector2(20, 20)
+pivot_offset = Vector2(19.99997, 20)
 mouse_filter = 2
 
-[node name="Panel7" type="Panel" parent="CarouselContainer/Control" unique_id=938137161]
-z_index = 1
-layout_mode = 0
-offset_left = 350.0
-offset_top = -20.0
-offset_right = 390.0
-offset_bottom = 20.0
-pivot_offset = Vector2(20, 20)
-focus_mode = 2
-
-[node name="Panel8" type="Panel" parent="CarouselContainer/Control" unique_id=979140917]
-modulate = Color(1, 1, 1, 0.65)
-z_index = -1
-layout_mode = 0
-offset_left = 410.0
-offset_top = -20.0
-offset_right = 450.0
-offset_bottom = 20.0
-scale = Vector2(0.75, 0.75)
-pivot_offset = Vector2(20, 20)
-mouse_filter = 2
-
-[node name="Panel9" type="Panel" parent="CarouselContainer/Control" unique_id=2139974411]
-modulate = Color(1, 1, 1, 0.29999998)
+[node name="Container3" parent="Control/CarouselContainer/Control" unique_id=842842278 instance=ExtResource("3_lheyw")]
+modulate = Color(1, 1, 1, 0.3)
 z_index = -2
-layout_mode = 0
-offset_left = 470.0
-offset_top = -20.0
-offset_right = 510.0
-offset_bottom = 20.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 1080.0
+offset_top = -60.0
+offset_right = 1120.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
 scale = Vector2(0.5, 0.5)
 pivot_offset = Vector2(20, 20)
 mouse_filter = 2
 
-[node name="Button" type="Button" parent="." unique_id=641442685]
-layout_mode = 0
-offset_left = 395.0
-offset_top = 260.0
-offset_right = 405.0
-offset_bottom = 280.0
+[node name="ButtonL" type="Button" parent="." unique_id=796460615 node_paths=PackedStringArray("carousel_container")]
+custom_maximum_size = Vector2(200, 200)
+offset_left = 234.00003
+offset_top = 213.00002
+offset_right = 370.00003
+offset_bottom = 349.0
+scale = Vector2(0.65, 0.65)
+offset_transform_position = Vector2(330, 270)
+icon = ExtResource("3_nl8fo")
+icon_alignment = 1
+script = ExtResource("4_nl8fo")
+carousel_container = NodePath("../Control/CarouselContainer")
 
-[node name="Button2" type="Button" parent="." unique_id=2001788765]
-layout_mode = 0
-offset_left = 631.0
-offset_top = 261.0
-offset_right = 641.0
-offset_bottom = 281.0
+[node name="ButtonR" type="Button" parent="." unique_id=1485688155 node_paths=PackedStringArray("carousel_container")]
+custom_maximum_size = Vector2(200, 200)
+offset_left = 577.0
+offset_top = 218.00003
+offset_right = 713.0
+offset_bottom = 354.00003
+scale = Vector2(0.65, 0.65)
+offset_transform_position = Vector2(330, 270)
+icon = ExtResource("3_nl8fo")
+icon_alignment = 1
+script = ExtResource("5_omkuj")
+carousel_container = NodePath("../Control/CarouselContainer")
+
+[connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
+[connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]

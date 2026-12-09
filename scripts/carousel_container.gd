@@ -13,14 +13,10 @@ class_name CarouselContainer
 @export_range(0.01, 0.99, 0.01) var scale_min: float = 0.1
 
 @export var smoothing_speed: float = 6.5
-@export var selected_index: int = 0:
-	set = set_selected_index
+@export var selected_index: int = 0
 @export var follow_button_focus: bool = false
 
 @export var position_offset_node: Control = null
-
-func set_selected_index(value) -> void:
-	selected_index = clamp(value, 0, position_offset_node.get_child_count()-1)
 
 func _process(delta: float) -> void:
 	if !position_offset_node or position_offset_node.get_child_count() == 0:
@@ -70,6 +66,10 @@ func _process(delta: float) -> void:
 
 func _left() -> void:
 	selected_index -= 1
+	if selected_index < 0:
+		selected_index = position_offset_node.get_child_count()-1
 
 func _right() -> void:
 	selected_index += 1
+	if selected_index > position_offset_node.get_child_count()-1:
+		selected_index = 0
