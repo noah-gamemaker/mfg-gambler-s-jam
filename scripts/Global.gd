@@ -1,7 +1,10 @@
 extends Node
 
-@export var cash_moneys: int = 0
-@export var is_race_finished: bool = false
+var cash_moneys: int = 0
+var is_race_finished: bool = false
+
+var racer_colour: Array[Color] = []
+var racer_amount: int = 0
 
 func _ready() -> void:
 	randomize()

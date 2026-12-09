@@ -30,15 +30,14 @@ func _process(delta: float) -> void:
 			var angle = clamp((i.get_index() - selected_index) / max_index_range, -1.0, 1.0) * PI
 			var x = sign(angle) * wraparound_radius
 			var y = cos(angle) * wraparound_height
-			var target_pos = Vector2(x, y-wraparound_height) - i.size/2.0
+			var target_pos = Vector2(x, y-wraparound_height)
 			i.position = lerp(i.position, target_pos, 1.0 - exp(-smoothing_speed * delta))
 		else:
 			var position_x = 0
 			if i.get_index() > 0:
-				position_x = position_offset_node.get_child(i.get_index()-1).position.x + position_offset_node.get_child(i.get_index()-1).size.x + spacing
-				i.position = Vector2(position_x, -i.size.y / 2.0)
+				position_x = position_offset_node.get_child(i.get_index()-1).position.x + spacing
+				i.position = Vector2(position_x, 0)
 	
-		i.pivot_offset = i.size/2.0
 		var target_scale = 1.0 - (scale_strength * abs(i.get_index()-selected_index))
 		target_scale = clamp(target_scale, scale_min, 1.0)
 		i.scale = lerp(i.scale, Vector2.ONE * target_scale, 1.0 - exp(-smoothing_speed * delta))
@@ -49,12 +48,8 @@ func _process(delta: float) -> void:
 		
 		if i.get_index() == selected_index:
 			i.z_index = 1
-			i.mouse_filter = Control.MOUSE_FILTER_STOP
-			i.focus_mode = Control.FOCUS_ALL
 		else:
 			i.z_index = -abs(i.get_index()-selected_index)
-			i.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			i.focus_mode = Control.FOCUS_NONE
 		
 		if follow_button_focus and i.has_focus():
 			selected_index = i.get_index()
@@ -62,7 +57,7 @@ func _process(delta: float) -> void:
 	if wraparound_enabled:
 		position_offset_node.position.x = lerp(position_offset_node.position.x, 0.0, 1.0 - exp(-smoothing_speed * delta))
 	else:
-		position_offset_node.position.x = lerp(position_offset_node.position.x, -(position_offset_node.get_child(selected_index).position.x + position_offset_node.get_child(selected_index).size.x / 2.0), 1.0 - exp(-smoothing_speed * delta))
+		position_offset_node.position.x = lerp(position_offset_node.position.x, -(position_offset_node.get_child(selected_index).position.x), 1.0 - exp(-smoothing_speed * delta))
 
 func _left() -> void:
 	selected_index -= 1

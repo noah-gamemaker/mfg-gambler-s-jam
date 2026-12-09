@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://clxhu3mqg6bf7"]
 
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="1_kgfqx"]
+[ext_resource type="Texture2D" uid="uid://d6urxkip8nxj" path="res://assets/sMenuRacer.png" id="1_kgfqx"]
 
-[node name="Container" type="Container" unique_id=417269880]
-offset_right = 40.0
-offset_bottom = 40.0
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kgfqx")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927530691]
-texture = ExtResource("1_kgfqx")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=2132936807]
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
