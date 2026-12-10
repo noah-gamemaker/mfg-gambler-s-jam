@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://ci8qqclgvcyyx" path="res://scripts/start_race_button.gd" id="9_hd0s8"]
 [ext_resource type="Script" uid="uid://wlav48551xrr" path="res://scripts/crank_down_button.gd" id="9_jpcc4"]
 [ext_resource type="Script" uid="uid://ddcx8ec8y3kdw" path="res://scripts/bet_amount_label.gd" id="10_2degp"]
+[ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="12_oc1xb"]
 
 [node name="BettingMenu" type="Node2D" unique_id=1449966170]
 
@@ -25,8 +26,9 @@ offset_transform_position = Vector2(480, 270)
 [node name="CarouselContainer" type="Node2D" parent="Control" unique_id=343884681 node_paths=PackedStringArray("position_offset_node")]
 script = ExtResource("2_lheyw")
 spacing = 800.0
+wraparound_radius = 1000.0
 opacity_strength = 0.0
-scale_strength = 0.0
+scale_strength = 0.1
 position_offset_node = NodePath("Control")
 metadata/_custom_type_script = "uid://bdcl5wd3acr3v"
 
@@ -125,6 +127,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("10_2degp")
 carousel_container = NodePath("../Control/CarouselContainer")
+
+[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("12_oc1xb")]
 
 [connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
 [connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]

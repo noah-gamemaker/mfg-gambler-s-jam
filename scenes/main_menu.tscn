@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bk56r1qdjr06r"]
 
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://buwdtoxvtld3d" path="res://assets/Peaberry-Base.otf" id="2_8ln24"]
 [ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="2_bqqt6"]
 [ext_resource type="Script" uid="uid://cko3m3q0newsx" path="res://scripts/quit_button.gd" id="3_bqqt6"]
 [ext_resource type="Script" uid="uid://berf1ot0p0vvk" path="res://scripts/play_button.gd" id="3_wu84c"]
@@ -29,7 +30,10 @@ size_flags_vertical = 4
 
 [node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1372240342]
 layout_mode = 2
-theme_type_variation = &"RichTextLabelTitle"
+theme = ExtResource("1_ekxnf")
+theme_override_colors/default_color = Color(0.34117648, 0.15686275, 1, 1)
+theme_override_fonts/normal_font = ExtResource("2_8ln24")
+theme_override_font_sizes/normal_font_size = 100
 bbcode_enabled = true
 text = "[wave]Glorblelympics"
 fit_content = true

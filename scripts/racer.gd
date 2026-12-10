@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 @export var movement_speed: float = randf_range(30.0, 120.0)
-@export var clamp_distance: float = 500.0
+@export var clamp_distance: float = 300.0
 @export var clamp_distance_increase: float = 70.0
 
 @export var current_waypoint: int = 1
@@ -10,9 +10,11 @@ var track: Node
 @export var navigation_agent_2d: NavigationAgent2D
 @export var recalc_timer: Timer
 @export var bet_amount_label: RichTextLabel
+@onready var racer_result_label: RichTextLabel = get_node("/root/RaceView/RacerResultLabel")
 
 var bet_amount: int = 0
 var colour: Color = Color.WHITE
+var race_finished_check: bool = false
 
 var target_position_mod: Vector2 = Vector2.ZERO:
 	set = set_target_position_mod
@@ -62,8 +64,8 @@ func _on_recalc_timer_timeout() -> void:
 
 func next_waypoint(waypoint: Area2D) -> void:
 	if waypoint == track.waypoints[current_waypoint]:
-		if waypoint.is_in_group("Finish Waypoint"):
-			Global.is_race_finished = true
+		if waypoint.is_in_group("Finish Waypoint") && !race_finished_check:
+			race_finished()
 		else:
 			current_waypoint += 1
 			if current_waypoint >= track.waypoints.size():
@@ -74,3 +76,26 @@ func next_waypoint(waypoint: Area2D) -> void:
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
 	move_and_slide()
+
+func race_finished() -> void:
+	race_finished_check = true
+	
+	var placement_result_table: Array[int] = [
+		2,
+		1.5,
+		1,
+		0.5,
+		0,
+		0,
+		0,
+		0,
+	]
+	
+	var results_racer_bet_amount: Array[int] = []
+	var results_racer_placement: Array[int] = []
+	racer_result_label.results_racer_bet_amount.append(bet_amount)
+	var racer_placement: int = racer_result_label.results_racer_placement.size()+1
+	racer_result_label.results_racer_placement.append(racer_placement)
+	racer_result_label.results_racer_text.append("test")
+	racer_result_label.results_racer_money_gained.append(floor(bet_amount * placement_result_table[racer_placement-1]))
+	Global.cash_moneys += bet_amount * placement_result_table[racer_placement-1]

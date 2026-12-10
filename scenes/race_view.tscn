@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://gcg6dw0clbrk"]
 
 [ext_resource type="PackedScene" uid="uid://b28v6nlems6o4" path="res://scenes/track_1.tscn" id="1_qhjtg"]
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="2_qhjtg"]
+[ext_resource type="Script" uid="uid://ud6x8f2honsh" path="res://scenes/racer_result_label.gd" id="3_hsvd5"]
+[ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="4_ngonc"]
 
 [node name="RaceView" type="Node" unique_id=1821139247]
 
@@ -8,3 +11,28 @@
 
 [node name="YSort" type="Node2D" parent="." unique_id=801573366]
 y_sort_enabled = true
+
+[node name="RacerResultLabel" type="RichTextLabel" parent="." unique_id=247971972 node_paths=PackedStringArray("timer")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -391.0
+offset_top = 12.0
+offset_right = -10.0
+offset_bottom = 556.0
+grow_horizontal = 0
+theme = ExtResource("2_qhjtg")
+theme_override_constants/line_separation = -10
+bbcode_enabled = true
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 2
+script = ExtResource("3_hsvd5")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="RacerResultLabel" unique_id=2008652022]
+one_shot = true
+
+[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
+
+[connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]

@@ -1,7 +1,6 @@
 extends Node
 
-var cash_moneys: int = 0
-var is_race_finished: bool = false
+var cash_moneys: int = 20
 
 var racer_colour: Array[Color] = []
 var racer_bet_amount: Array[int] = []

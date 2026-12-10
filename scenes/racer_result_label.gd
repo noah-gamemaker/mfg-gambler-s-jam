@@ -1,0 +1,31 @@
+extends RichTextLabel
+
+var results_racer_bet_amount: Array[int] = []
+var results_racer_placement: Array[int] = []
+var results_racer_text: Array[String] = []
+var results_racer_money_gained: Array[int] = []
+
+var started_timer: bool = false
+
+@export var timer: Timer
+
+func _physics_process(delta: float) -> void:
+	text = ""
+	for i in results_racer_text.size():
+		if results_racer_money_gained[i] >= 0:
+			results_racer_text[i] = str("#", results_racer_placement[i],
+			": Bet ", results_racer_bet_amount[i], "$",
+			", Won ", results_racer_money_gained[i], "$\n")
+		else:
+			results_racer_text[i] = str("#", results_racer_placement[i],
+			": Bet ", results_racer_bet_amount[i], "$",
+			", Lost ", abs(results_racer_money_gained[i]), "$\n")
+			
+		text += str(results_racer_text[i], "\n")
+	
+	if !started_timer && results_racer_text.size() == 8:
+		timer.start()
+		started_timer = true
+
+func _on_timer_timeout() -> void:
+	get_tree().change_scene_to_file("res://scenes/betting_menu.tscn")

@@ -6,6 +6,8 @@ extends Control
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.racer_amount = 8
+	Global.racer_bet_amount.clear()
+	Global.racer_colour.clear()
 	
 	for i in Global.racer_amount:
 		Global.racer_bet_amount.append(0)
