@@ -4,6 +4,11 @@
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="2_qhjtg"]
 [ext_resource type="Script" uid="uid://ud6x8f2honsh" path="res://scenes/racer_result_label.gd" id="3_hsvd5"]
 [ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="4_ngonc"]
+[ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scripts/carousel_container.gd" id="5_fmaf7"]
+[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="7_327ud"]
+[ext_resource type="Script" uid="uid://bg8bjbx5ijg6e" path="res://scenes/tool.gd" id="7_cm6q0"]
+[ext_resource type="Script" uid="uid://c63b12j1b662w" path="res://scripts/button_l.gd" id="8_rlnwa"]
+[ext_resource type="Script" uid="uid://bl7v0cd51hw70" path="res://scripts/button_r.gd" id="9_rlnwa"]
 
 [node name="RaceView" type="Node" unique_id=1821139247]
 
@@ -16,13 +21,12 @@ y_sort_enabled = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -391.0
-offset_top = 12.0
-offset_right = -10.0
-offset_bottom = 556.0
+offset_left = -381.0
+offset_bottom = 544.0
 grow_horizontal = 0
 theme = ExtResource("2_qhjtg")
 theme_override_constants/line_separation = -10
+theme_override_constants/outline_size = 9
 bbcode_enabled = true
 scroll_active = false
 autowrap_mode = 0
@@ -35,4 +39,106 @@ one_shot = true
 
 [node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
 
+[node name="Control" type="Control" parent="." unique_id=1318432503]
+z_index = 2000
+layout_mode = 3
+anchors_preset = 0
+offset_top = 6.0
+offset_right = 153.0
+offset_bottom = 54.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(480, 270)
+
+[node name="CarouselContainer" type="Node2D" parent="Control" unique_id=1785267857 node_paths=PackedStringArray("position_offset_node")]
+position = Vector2(341, 5)
+script = ExtResource("5_fmaf7")
+spacing = 58.0
+wraparound_enabled = true
+wraparound_radius = 50.0
+wraparound_height = 12.0
+opacity_strength = 0.0
+scale_strength = 0.5
+scale_min = 0.01
+smoothing_speed = 12.0
+selected_index = 1
+position_offset_node = NodePath("Control")
+metadata/_custom_type_script = "uid://bdcl5wd3acr3v"
+
+[node name="Control" type="Control" parent="Control/CarouselContainer" unique_id=89302196]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 220.0
+offset_right = 36.999977
+offset_bottom = 264.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Node2D" type="Node2D" parent="Control/CarouselContainer/Control" unique_id=987079856]
+z_index = -1
+position = Vector2(-50, -24)
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/CarouselContainer/Control/Node2D" unique_id=1449817991]
+z_index = -1
+scale = Vector2(0.7, 0.7)
+script = ExtResource("7_cm6q0")
+tool_number = 2
+
+[node name="Node2D2" type="Node2D" parent="Control/CarouselContainer/Control" unique_id=715139498]
+z_index = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/CarouselContainer/Control/Node2D2" unique_id=279203954]
+z_index = -1
+scale = Vector2(0.7, 0.7)
+script = ExtResource("7_cm6q0")
+tool_number = 1
+
+[node name="Node2D3" type="Node2D" parent="Control/CarouselContainer/Control" unique_id=2005993548]
+z_index = -1
+position = Vector2(50, -24)
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Control/CarouselContainer/Control/Node2D3" unique_id=2139807737]
+z_index = -1
+scale = Vector2(0.7, 0.7)
+script = ExtResource("7_cm6q0")
+
+[node name="ButtonL" type="Button" parent="." unique_id=862997675 node_paths=PackedStringArray("carousel_container")]
+z_index = 100
+custom_maximum_size = Vector2(200, 200)
+offset_left = 688.0
+offset_top = 475.0
+offset_right = 824.0
+offset_bottom = 611.0
+scale = Vector2(0.35, 0.35)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_position = Vector2(330, 270)
+icon = ExtResource("7_327ud")
+icon_alignment = 1
+script = ExtResource("8_rlnwa")
+carousel_container = NodePath("../Control/CarouselContainer")
+
+[node name="ButtonR" type="Button" parent="." unique_id=1977382756 node_paths=PackedStringArray("carousel_container")]
+z_index = 100
+custom_maximum_size = Vector2(200, 200)
+offset_left = 897.0
+offset_top = 472.0
+offset_right = 1033.0
+offset_bottom = 608.0
+scale = Vector2(0.35, 0.35)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+offset_transform_position = Vector2(330, 270)
+icon = ExtResource("7_327ud")
+icon_alignment = 1
+script = ExtResource("9_rlnwa")
+carousel_container = NodePath("../Control/CarouselContainer")
+
 [connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]
+[connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
+[connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]

@@ -480,6 +480,7 @@ Button/styles/normal = ExtResource("1_tf8oi")
 Button/styles/pressed = SubResource("StyleBoxFlat_hcgci")
 PanelContainer/styles/panel = ExtResource("1_tf8oi")
 RichTextLabel/colors/default_color = Color(1, 1, 1, 1)
+RichTextLabel/constants/outline_size = 18
 RichTextLabelTitle/base_type = &"RichTextLabel"
 RichTextLabelTitle/colors/default_color = Color(0.85490197, 0.14117648, 0.14117648, 1)
 RichTextLabelTitle/font_sizes/normal_font_size = 64

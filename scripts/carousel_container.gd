@@ -12,7 +12,7 @@ class_name CarouselContainer
 @export_range(0.0, 1.0) var scale_strength = 0.25
 @export_range(0.01, 0.99, 0.01) var scale_min: float = 0.1
 
-@export var smoothing_speed: float = 6.5
+@export var smoothing_speed: 	float = 6.5
 @export var selected_index: int = 0
 @export var follow_button_focus: bool = false
 

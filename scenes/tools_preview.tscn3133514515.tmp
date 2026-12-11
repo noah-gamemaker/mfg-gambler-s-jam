@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://b2tdaomr3i8gq"]
+
+[ext_resource type="Script" uid="uid://dvtu407api2b4" path="res://scenes/tools_preview.gd" id="1_mjoky"]
+[ext_resource type="PackedScene" uid="uid://cu2l6a2upnxky" path="res://scenes/tool_sprite.tscn" id="2_mjoky"]
+
+[node name="ToolsPreview" type="Control" unique_id=988813534 node_paths=PackedStringArray("h_box_container")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mjoky")
+h_box_container = NodePath("HBoxContainer")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1174641808]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="ToolSprite" parent="HBoxContainer" unique_id=597732645 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+position = Vector2(-200, 0)
+description_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="HBoxContainer/ToolSprite" unique_id=1672738879]
+top_level = true
+custom_maximum_size = Vector2(500, -1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+text = "aaaa"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ToolSprite2" parent="HBoxContainer" unique_id=481643351 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+description_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="HBoxContainer/ToolSprite2" unique_id=1600399727]
+top_level = true
+custom_maximum_size = Vector2(500, -1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+text = "oooo"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ToolSprite3" parent="HBoxContainer" unique_id=816304854 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+position = Vector2(200, 0)
+description_label = NodePath("Label")
+
+[node name="Label" type="Label" parent="HBoxContainer/ToolSprite3" unique_id=1056365491]
+top_level = true
+custom_maximum_size = Vector2(500, -1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+text = "eeee"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

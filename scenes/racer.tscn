@@ -66,6 +66,7 @@ offset_top = -53.0
 offset_right = 23.0
 offset_bottom = -13.0
 theme = ExtResource("3_lwnh1")
+theme_override_constants/outline_size = 8
 bbcode_enabled = true
 text = "0$"
 scroll_active = false

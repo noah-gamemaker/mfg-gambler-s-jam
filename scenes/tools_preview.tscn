@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://b2tdaomr3i8gq"]
+
+[ext_resource type="Script" uid="uid://dvtu407api2b4" path="res://scenes/tools_preview.gd" id="1_mjoky"]
+[ext_resource type="PackedScene" uid="uid://cu2l6a2upnxky" path="res://scenes/tool_sprite.tscn" id="2_mjoky"]
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="3_vp76a"]
+[ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="4_7qp8r"]
+[ext_resource type="Script" uid="uid://bdmbf8042n8s8" path="res://scenes/betting_menu_enter.gd" id="5_7qp8r"]
+
+[node name="ToolsPreview" type="Control" unique_id=988813534 node_paths=PackedStringArray("h_box_container")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mjoky")
+h_box_container = NodePath("HBoxContainer")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1174641808]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+alignment = 1
+
+[node name="ToolSprite" parent="HBoxContainer" unique_id=597732645 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+position = Vector2(-200, 0)
+description_label = NodePath("Description")
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/ToolSprite" unique_id=2013329018]
+top_level = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 80.0
+offset_right = 147.5
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_vp76a")
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToolSprite2" parent="HBoxContainer" unique_id=481643351 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+description_label = NodePath("Description")
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/ToolSprite2" unique_id=5918005]
+top_level = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 80.0
+offset_right = 147.5
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_vp76a")
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToolSprite3" parent="HBoxContainer" unique_id=816304854 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+position = Vector2(200, 0)
+description_label = NodePath("Description")
+
+[node name="Description" type="RichTextLabel" parent="HBoxContainer/ToolSprite3" unique_id=1549452383]
+top_level = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 80.0
+offset_right = 147.5
+offset_bottom = 244.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_vp76a")
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" parent="." unique_id=1712757947 instance=ExtResource("4_7qp8r")]
+layout_mode = 0
+offset_left = -132.0
+offset_top = -205.0
+offset_right = 168.0
+offset_bottom = -105.0
+size_flags_horizontal = 4
+theme = ExtResource("3_vp76a")
+text = "Start Gambling"
+script = ExtResource("5_7qp8r")
+
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]

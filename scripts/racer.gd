@@ -97,5 +97,5 @@ func race_finished() -> void:
 	var racer_placement: int = racer_result_label.results_racer_placement.size()+1
 	racer_result_label.results_racer_placement.append(racer_placement)
 	racer_result_label.results_racer_text.append("test")
-	racer_result_label.results_racer_money_gained.append(floor(bet_amount * placement_result_table[racer_placement-1]))
+	racer_result_label.results_racer_money_gained.append(ceil(bet_amount * placement_result_table[racer_placement-1]))
 	Global.cash_moneys += bet_amount * placement_result_table[racer_placement-1]
