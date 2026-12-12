@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="4_7qp8r"]
 [ext_resource type="Script" uid="uid://bdmbf8042n8s8" path="res://scenes/betting_menu_enter.gd" id="5_7qp8r"]
 [ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="6_0nn7g"]
+[ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="7_r2vgp"]
 
 [node name="ToolsPreview" type="Control" unique_id=988813534 node_paths=PackedStringArray("h_box_container")]
 layout_mode = 3
@@ -104,17 +105,24 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("6_0nn7g")]
+
+[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("7_r2vgp")]
+layout_mode = 0
+offset_left = -460.0
+offset_top = -380.0
+offset_right = 78.0
+offset_bottom = -3.0
+
 [node name="PlayButton" parent="." unique_id=1712757947 instance=ExtResource("4_7qp8r")]
 layout_mode = 0
-offset_left = -132.0
-offset_top = -205.0
-offset_right = 168.0
-offset_bottom = -105.0
+offset_left = -95.0
+offset_top = -200.0
+offset_right = 205.0
+offset_bottom = -100.0
 size_flags_horizontal = 4
 theme = ExtResource("3_vp76a")
-text = "Start Gambling"
+text = "Let's go gambling"
 script = ExtResource("5_7qp8r")
-
-[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("6_0nn7g")]
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]

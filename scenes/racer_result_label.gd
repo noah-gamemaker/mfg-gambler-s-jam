@@ -28,4 +28,10 @@ func _physics_process(delta: float) -> void:
 		started_timer = true
 
 func _on_timer_timeout() -> void:
-	get_tree().change_scene_to_file("res://scenes/betting_menu.tscn")
+	if Global.cash_moneys <= 0:
+		Global.cash_moneys = 20
+		for i in Global.number_of_upgrade.size():
+			Global.number_of_upgrade[i] = 0
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/upgrade_wheel.tscn")

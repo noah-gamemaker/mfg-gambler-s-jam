@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://jj2qca3fw7ob"]
+
+[node name="ColorRect" type="ColorRect" unique_id=1340797442]
+z_index = 3000
+offset_right = 960.0
+offset_bottom = 540.0
+color = Color(0, 0, 0, 0.56078434)

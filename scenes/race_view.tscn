@@ -48,8 +48,6 @@ timer = NodePath("Timer")
 [node name="Timer" type="Timer" parent="RacerResultLabel" unique_id=2008652022]
 one_shot = true
 
-[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
-
 [node name="Control" type="Control" parent="." unique_id=1318432503]
 z_index = 2000
 layout_mode = 3
@@ -161,6 +159,8 @@ slowzone_scene = ExtResource("12_cm6q0")
 banana_scene = ExtResource("13_juiru")
 
 [node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("14_n88pt")]
+
+[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
 
 [connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]
 [connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]

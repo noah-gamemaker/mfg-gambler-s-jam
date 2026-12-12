@@ -1,6 +1,7 @@
 extends Node
 
 var cash_moneys: int = 20
+var cash_moneys_highscore: int = 20
 
 var racer_colour: Array[Color] = []
 var racer_bet_amount: Array[int] = []
@@ -17,6 +18,52 @@ var tool_descriptions: Array[String] = [
 	"Press left click to spawn a zone that makes all glorbles in it have 50% speed reduction",
 	"Press left click to spawn a banana peel that can stun a glorble",
 ]
+var upgrade_amount: int = 5
+var upgrade_desc: Array[String] = [
+	"[wave]You got... \n'Double cash moneys!'",
+	"[wave]You got... \n'Nothing!'",
+	"[wave]You got... \n'Gain twice as much cash moneys from betting'",
+	"[wave]You got... \n'+ 50 cash moneys!'",
+	"[wave]You got... \n'+ 20 cash moneys!'"
+]
+
+var upgrade_script: Array[Callable] = [
+	upgrade_double_money,
+	upgrade_nothing,
+	upgrade_2Xbetting,
+	upgrade_a,
+	upgrade_b,
+]
+
+var number_of_upgrade: Array[int] = [
+	0,
+	0,
+	0,
+	0,
+	0,
+]
+
+func _process(delta: float) -> void:
+	if cash_moneys > cash_moneys_highscore:
+		cash_moneys_highscore = cash_moneys
+
+func upgrade_double_money() -> void:
+	cash_moneys *= 2
+	number_of_upgrade[0] += 1
+
+func upgrade_nothing() -> void:
+	number_of_upgrade[1] += 1
+
+func upgrade_2Xbetting() -> void:
+	number_of_upgrade[2] += 1
+
+func upgrade_a() -> void:
+	cash_moneys += 50
+	number_of_upgrade[3] += 1
+
+func upgrade_b() -> void:
+	cash_moneys += 20
+	number_of_upgrade[4] += 1
 
 func _ready() -> void:
 	randomize()

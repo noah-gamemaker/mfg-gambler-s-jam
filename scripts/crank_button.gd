@@ -4,7 +4,7 @@ extends Button
 
 
 func _on_pressed() -> void:
-	if Global.cash_moneys > 0:
+	if Global.cash_moneys >= 1:
 		var bet_prev: int = Global.racer_bet_amount[carousel_container.selected_index]
 		Global.racer_bet_amount[carousel_container.selected_index] += 1
 		Global.racer_bet_amount[carousel_container.selected_index] = clamp(Global.racer_bet_amount[carousel_container.selected_index], 0, 11)

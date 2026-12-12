@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://pv7jggbiw880"]
+
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_hdvti"]
+
+[node name="UpgradeDesc" type="RichTextLabel" unique_id=1471946593]
+z_index = 4000
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -274.75
+offset_top = -136.0
+offset_right = 274.75
+offset_bottom = 136.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_hdvti")
+theme_override_constants/line_separation = 10
+theme_override_font_sizes/normal_font_size = 45
+bbcode_enabled = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

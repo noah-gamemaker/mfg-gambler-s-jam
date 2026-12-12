@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://cr4nl8u8utyfl"]
+
+[ext_resource type="Script" uid="uid://bjraqm2ykoffr" path="res://scenes/upgrade_wheel.gd" id="1_wo0l7"]
+[ext_resource type="PackedScene" uid="uid://pv7jggbiw880" path="res://scenes/upgrade_description.tscn" id="2_lislq"]
+[ext_resource type="Texture2D" uid="uid://cklqvwo0lf60v" path="res://assets/sButton.png" id="2_wo0l7"]
+[ext_resource type="PackedScene" uid="uid://jj2qca3fw7ob" path="res://scenes/color_rect.tscn" id="3_ekxce"]
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="4_ky2kg"]
+[ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="4_wphou"]
+[ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="6_b4qyv"]
+
+[node name="UpgradeScreen" type="Node2D" unique_id=458298401]
+
+[node name="UpgradeWheel" type="Node2D" parent="." unique_id=222920377]
+position = Vector2(480, 270)
+script = ExtResource("1_wo0l7")
+upgrade_desc = ExtResource("2_lislq")
+color_rect = ExtResource("3_ekxce")
+
+[node name="Button" type="Button" parent="." unique_id=193240907]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 411.5
+offset_top = 201.50002
+offset_right = 548.5
+offset_bottom = 338.5
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("2_wo0l7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=197846893]
+offset_left = 464.0
+offset_top = 254.0
+offset_right = 504.0
+offset_bottom = 294.0
+theme = ExtResource("4_ky2kg")
+theme_override_colors/default_color = Color(0, 0.5137255, 0.039215688, 1)
+bbcode_enabled = true
+text = "[wave]15$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("4_wphou")]
+
+[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("6_b4qyv")]
+
+[connection signal="pressed" from="Button" to="UpgradeWheel" method="_on_button_pressed"]

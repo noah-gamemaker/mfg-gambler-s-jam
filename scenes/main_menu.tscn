@@ -44,7 +44,7 @@ horizontal_alignment = 1
 [node name="PlayButton" parent="PanelContainer/VBoxContainer" unique_id=1712757947 instance=ExtResource("2_bqqt6")]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Play"
+text = "-> Tool Preview"
 script = ExtResource("3_wu84c")
 
 [node name="OptionsButton" parent="PanelContainer/VBoxContainer" unique_id=1547914909 instance=ExtResource("2_bqqt6")]

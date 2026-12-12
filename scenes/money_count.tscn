@@ -2,17 +2,34 @@
 
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_gq3fm"]
 [ext_resource type="Script" uid="uid://bnv0sd2pk13n5" path="res://money_count.gd" id="1_iaony"]
+[ext_resource type="Script" uid="uid://fbckm1fsk173" path="res://scenes/spins_left.gd" id="3_0j7l4"]
 
 [node name="MoneyCountLabel" type="RichTextLabel" unique_id=177374594]
 z_index = 300
-offset_right = 339.0
-offset_bottom = 135.0
+offset_top = -136.0
+offset_right = 538.0
+offset_bottom = 241.0
 offset_transform_position = Vector2(10, 0)
 theme = ExtResource("1_gq3fm")
 theme_override_colors/default_color = Color(0, 0.5137255, 0.039215688, 1)
 theme_override_font_sizes/normal_font_size = 100
 bbcode_enabled = true
-text = "[wave]"
+text = "[wave]4$"
 fit_content = true
 autowrap_mode = 0
+vertical_alignment = 1
 script = ExtResource("1_iaony")
+
+[node name="SpinsLeft" type="RichTextLabel" parent="." unique_id=1349462481]
+layout_mode = 0
+offset_top = 211.0
+offset_right = 394.0
+offset_bottom = 323.0
+theme = ExtResource("1_gq3fm")
+theme_override_colors/default_color = Color(0, 0.5137255, 0.039215688, 1)
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]HI-SCORE: 4$"
+scroll_active = false
+vertical_alignment = 1
+script = ExtResource("3_0j7l4")

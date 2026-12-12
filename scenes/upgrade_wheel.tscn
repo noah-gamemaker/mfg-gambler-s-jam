@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cr4nl8u8utyfl"]
+
+[ext_resource type="Script" uid="uid://bjraqm2ykoffr" path="res://scenes/upgrade_wheel.gd" id="1_wo0l7"]
+[ext_resource type="PackedScene" uid="uid://pv7jggbiw880" path="res://scenes/upgrade_description.tscn" id="2_lislq"]
+[ext_resource type="PackedScene" uid="uid://jj2qca3fw7ob" path="res://scenes/color_rect.tscn" id="3_ekxce"]
+[ext_resource type="PackedScene" uid="uid://cppo2clikwxms" path="res://scenes/continue_button.tscn" id="4_ekxce"]
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="4_ky2kg"]
+[ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="4_wphou"]
+[ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="6_b4qyv"]
+[ext_resource type="Script" uid="uid://cms33qqewcfkt" path="res://scenes/spin_cost.gd" id="6_slby3"]
+[ext_resource type="Texture2D" uid="uid://cnvkn1s4dydu8" path="res://assets/sWheel.png" id="9_ag2yl"]
+[ext_resource type="FontFile" uid="uid://buwdtoxvtld3d" path="res://assets/Peaberry-Base.otf" id="9_koegi"]
+[ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="10_cepjj"]
+[ext_resource type="Script" uid="uid://dj2c3knb511gu" path="res://scenes/play_button_tools.gd" id="11_cepjj"]
+[ext_resource type="Script" uid="uid://fbckm1fsk173" path="res://scenes/spins_left.gd" id="12_7fed0"]
+
+[node name="UpgradeScreen" type="Node2D" unique_id=458298401]
+
+[node name="UpgradeWheel" type="Node2D" parent="." unique_id=222920377 node_paths=PackedStringArray("upgrade_screen")]
+position = Vector2(222.5, 344.5)
+script = ExtResource("1_wo0l7")
+upgrade_desc = ExtResource("2_lislq")
+color_rect = ExtResource("3_ekxce")
+upgrade_screen = NodePath("..")
+continue_button = ExtResource("4_ekxce")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=197846893]
+offset_left = 415.0
+offset_top = 328.0
+offset_right = 529.0
+offset_bottom = 400.0
+theme = ExtResource("4_ky2kg")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]-8$"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("6_slby3")
+
+[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("4_wphou")]
+
+[node name="Title" type="RichTextLabel" parent="." unique_id=766086818]
+offset_left = 318.0
+offset_top = 28.0
+offset_right = 1033.0
+offset_bottom = 255.0
+theme = ExtResource("4_ky2kg")
+theme_override_colors/default_color = Color(0.34117648, 0.15686275, 1, 1)
+theme_override_fonts/normal_font = ExtResource("9_koegi")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[wave]Spin The Wheel!"
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crank" type="Button" parent="." unique_id=1897587638]
+z_index = 100
+offset_left = 516.0
+offset_top = 340.0
+offset_right = 634.0
+offset_bottom = 388.0
+theme = ExtResource("4_ky2kg")
+text = "Crank Up"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=144387277]
+position = Vector2(222.5, 506.00003)
+scale = Vector2(0.6226415, 0.5254237)
+texture = ExtResource("9_ag2yl")
+
+[node name="PlayButton" parent="." unique_id=1712757947 instance=ExtResource("10_cepjj")]
+offset_left = 629.0
+offset_top = 420.0
+offset_right = 929.0
+offset_bottom = 520.0
+size_flags_horizontal = 4
+theme = ExtResource("4_ky2kg")
+text = "-> Tool preview"
+script = ExtResource("11_cepjj")
+
+[node name="SpinsLeft" type="RichTextLabel" parent="." unique_id=689908957]
+offset_left = 438.0
+offset_top = 254.0
+offset_right = 651.0
+offset_bottom = 366.0
+theme = ExtResource("4_ky2kg")
+theme_override_font_sizes/normal_font_size = 40
+bbcode_enabled = true
+text = "[wave]2 spins left"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("12_7fed0")
+
+[node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("6_b4qyv")]
+
+[connection signal="pressed" from="Crank" to="UpgradeWheel" method="_on_button_pressed"]
+[connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
