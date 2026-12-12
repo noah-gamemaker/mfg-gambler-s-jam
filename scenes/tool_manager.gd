@@ -2,6 +2,8 @@ extends Node2D
 
 @export var carousel_container: CarouselContainer
 @export var race_view: Node
+@export var cursor: Area2D
+@export var track_collision: Area2D
 
 # Gun tool variables
 @export var gun_uses: int = 1
@@ -40,7 +42,7 @@ func _physics_process(delta: float) -> void:
 	
 	#region Slow zone tool
 	if current_tool == 1:
-		if Input.is_action_just_pressed("left click") && slowzone_uses > 0:
+		if Input.is_action_just_pressed("left click") && slowzone_uses > 0 && cursor.overlaps_area(track_collision):
 			slowzone_uses -= 1
 			var new_slowzone = slowzone_scene.instantiate()
 			race_view.add_child(new_slowzone)
@@ -49,7 +51,7 @@ func _physics_process(delta: float) -> void:
 	
 	#region Banana peel tool
 	if current_tool == 2:
-		if Input.is_action_just_pressed("left click") && banana_uses > 0:
+		if Input.is_action_just_pressed("left click") && banana_uses > 0 && cursor.overlaps_area(track_collision):
 			banana_uses -= 1
 			var new_banana = banana_scene.instantiate()
 			race_view.add_child(new_banana)

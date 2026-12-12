@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://gl7ou6jsikt"]
+
+[ext_resource type="Texture2D" uid="uid://dhmbyj5fmkcho" path="res://assets/sCursor.png" id="1_1eco6"]
+[ext_resource type="Script" uid="uid://b54pghew51bra" path="res://scenes/cursor.gd" id="1_s0nli"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d7ugn"]
+
+[node name="Cursor" type="Area2D" unique_id=1940987316]
+z_index = 4096
+script = ExtResource("1_s0nli")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2141911037]
+position = Vector2(23, 24)
+texture = ExtResource("1_1eco6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=969401684]
+position = Vector2(11, 10)
+shape = SubResource("RectangleShape2D_d7ugn")

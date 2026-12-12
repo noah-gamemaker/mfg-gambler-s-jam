@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://wlav48551xrr" path="res://scripts/crank_down_button.gd" id="9_jpcc4"]
 [ext_resource type="Script" uid="uid://ddcx8ec8y3kdw" path="res://scripts/bet_amount_label.gd" id="10_2degp"]
 [ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="12_oc1xb"]
+[ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="13_ujhe5"]
 
 [node name="BettingMenu" type="Node2D" unique_id=1449966170]
 
@@ -129,6 +130,8 @@ script = ExtResource("10_2degp")
 carousel_container = NodePath("../Control/CarouselContainer")
 
 [node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("12_oc1xb")]
+
+[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("13_ujhe5")]
 
 [connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
 [connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]

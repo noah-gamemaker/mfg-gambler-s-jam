@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="3_vp76a"]
 [ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="4_7qp8r"]
 [ext_resource type="Script" uid="uid://bdmbf8042n8s8" path="res://scenes/betting_menu_enter.gd" id="5_7qp8r"]
+[ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="6_0nn7g"]
 
 [node name="ToolsPreview" type="Control" unique_id=988813534 node_paths=PackedStringArray("h_box_container")]
 layout_mode = 3
@@ -39,12 +40,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -147.5
+offset_left = -315.0
 offset_top = 80.0
-offset_right = 147.5
+offset_right = 285.0
 offset_bottom = 244.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
 theme = ExtResource("3_vp76a")
 theme_override_constants/outline_size = 12
 theme_override_font_sizes/normal_font_size = 36
@@ -63,9 +65,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -147.5
+offset_left = -315.0
 offset_top = 80.0
-offset_right = 147.5
+offset_right = 285.0
 offset_bottom = 244.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -88,9 +90,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -147.5
+offset_left = -315.0
 offset_top = 80.0
-offset_right = 147.5
+offset_right = 285.0
 offset_bottom = 244.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -112,5 +114,7 @@ size_flags_horizontal = 4
 theme = ExtResource("3_vp76a")
 text = "Start Gambling"
 script = ExtResource("5_7qp8r")
+
+[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("6_0nn7g")]
 
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]

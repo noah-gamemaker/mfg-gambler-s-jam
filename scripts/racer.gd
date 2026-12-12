@@ -15,6 +15,7 @@ var track: Node
 var bet_amount: int = 0
 var colour: Color = Color.WHITE
 var race_finished_check: bool = false
+var stun: float = 0.0
 
 var target_position_mod: Vector2 = Vector2.ZERO:
 	set = set_target_position_mod
@@ -38,6 +39,8 @@ func _ready() -> void:
 	call_deferred("actor_setup")
 
 func _physics_process(delta: float) -> void:
+	stun -= delta
+	
 	movement_speed += randf_range(-5, 5)
 	movement_speed = clamp(movement_speed, 30.0, 120.0)
 	
@@ -75,7 +78,8 @@ func next_waypoint(waypoint: Area2D) -> void:
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 	velocity = safe_velocity
-	move_and_slide()
+	if stun <= 0.0:
+		move_and_slide()
 
 func race_finished() -> void:
 	race_finished_check = true

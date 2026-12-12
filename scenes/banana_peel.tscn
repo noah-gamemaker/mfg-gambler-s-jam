@@ -4,17 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://b87wyai220n2o" path="res://assets/sTool3.png" id="1_sa51u"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6r4ut"]
-radius = 70.0
+radius = 25.0
 
 [node name="BananaPeel" type="Area2D" unique_id=693867058]
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("1_je5nc")
 
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1373815047]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_sa51u")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=774709822]
 shape = SubResource("CircleShape2D_6r4ut")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1373815047]
-texture = ExtResource("1_sa51u")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
