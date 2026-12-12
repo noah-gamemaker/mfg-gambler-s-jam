@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_gq3fm"]
 [ext_resource type="Script" uid="uid://bnv0sd2pk13n5" path="res://money_count.gd" id="1_iaony"]
-[ext_resource type="Script" uid="uid://fbckm1fsk173" path="res://scenes/spins_left.gd" id="3_0j7l4"]
+[ext_resource type="Script" uid="uid://cqpx68i1i758r" path="res://scenes/highscore.gd" id="3_0j7l4"]
 
 [node name="MoneyCountLabel" type="RichTextLabel" unique_id=177374594]
 z_index = 300

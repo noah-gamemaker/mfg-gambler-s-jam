@@ -1,29 +1,71 @@
 [gd_scene format=3 uid="uid://rgfctlbokvln"]
 
 [ext_resource type="Script" uid="uid://cisyighd1310q" path="res://scripts/racer.gd" id="1_lacpj"]
-[ext_resource type="Texture2D" uid="uid://slx2u50g6efv" path="res://assets/sRacer_strip2.png" id="2_lacpj"]
+[ext_resource type="Texture2D" uid="uid://dsyh4m15t7ryx" path="res://assets/sGlorbleWalk_strip8.png" id="2_gq0vh"]
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="3_lwnh1"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_gq0vh"]
-atlas = ExtResource("2_lacpj")
-region = Rect2(0, 0, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwnh1"]
-atlas = ExtResource("2_lacpj")
-region = Rect2(32, 0, 32, 32)
+atlas = ExtResource("2_gq0vh")
+region = Rect2(0, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6l7d3"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(20, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_meman"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(40, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5jxmo"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(60, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8chx"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(80, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lp2vr"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(100, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsfo7"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(120, 0, 20, 25)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_omip6"]
+atlas = ExtResource("2_gq0vh")
+region = Rect2(140, 0, 20, 25)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_gq0vh")
+"texture": SubResource("AtlasTexture_lwnh1")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lwnh1")
+"texture": SubResource("AtlasTexture_6l7d3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_meman")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5jxmo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l8chx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lp2vr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsfo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_omip6")
 }],
 "loop": 1,
-"name": &"default",
-"speed": 5.0
+"name": &"walk",
+"speed": 9.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_lacpj"]
@@ -40,8 +82,9 @@ bet_amount_label = NodePath("BetAmount")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11262606]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
-autoplay = "default"
-frame_progress = 0.7882876
+animation = &"walk"
+autoplay = "walk"
+frame_progress = 0.07065734
 offset = Vector2(-1, -12)
 
 [node name="RecalcTimer" type="Timer" parent="." unique_id=1262599260]
@@ -57,7 +100,6 @@ max_speed = 200.0
 avoidance_priority = 0.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1751067566]
-position = Vector2(0, -11)
 shape = SubResource("CircleShape2D_lacpj")
 
 [node name="BetAmount" type="RichTextLabel" parent="." unique_id=880864559]

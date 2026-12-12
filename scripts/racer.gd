@@ -44,6 +44,13 @@ func _physics_process(delta: float) -> void:
 	movement_speed += randf_range(-5, 5)
 	movement_speed = clamp(movement_speed, 30.0, 120.0)
 	
+	var anim_speed: float = movement_speed/60
+	
+	if stun > 0.0:
+		anim_speed = 0
+	
+	animated_sprite_2d.play("walk", anim_speed)
+	
 	var next_path_pos = navigation_agent_2d.get_next_path_position()
 	
 	target_position_mod.x += randf_range(-clamp_distance_increase/2, clamp_distance_increase/2)

@@ -1,4 +1,6 @@
 extends RichTextLabel
 
+@export var upgrade_wheel: Node2D
+
 func _process(delta: float) -> void:
-	text = str("[wave]HI-SCORE: ", Global.cash_moneys_highscore,"$")
+	text = str("[wave]", upgrade_wheel.spins_left," spins left")

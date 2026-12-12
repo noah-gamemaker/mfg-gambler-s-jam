@@ -1,50 +1,57 @@
 [gd_scene format=3 uid="uid://b28v6nlems6o4"]
 
 [ext_resource type="Script" uid="uid://g0v5ldmk2qxh" path="res://scripts/tracks.gd" id="1_t8wrf"]
-[ext_resource type="Texture2D" uid="uid://bgqqlt4epcqtl" path="res://assets/sTrack1.png" id="2_ew8bl"]
+[ext_resource type="Texture2D" uid="uid://dp0ffggnarp7q" path="res://assets/sTrack1.png" id="2_ew8bl"]
 [ext_resource type="PackedScene" uid="uid://cfii3iphq0c1l" path="res://scenes/waypoint.tscn" id="3_ew8bl"]
 [ext_resource type="Script" uid="uid://253fihtcnsn1" path="res://scripts/start_and_end.gd" id="4_d7nbx"]
 [ext_resource type="PackedScene" uid="uid://rgfctlbokvln" path="res://scenes/racer.tscn" id="5_n0wxp"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_d7nbx"]
-vertices = PackedVector2Array(894.2422, 104.0625, 933.72656, 189.60938, 922.28906, 284.96094, 872.8672, 377.97656, 826.1172, 243.11719, 822.6406, 175.86719, 823.8594, 63.15625, 750.75, 38.789063, 697.22656, 130.17188, 637.28906, 23.992188, 562.25, 116.97656, 448.03125, 23, 338.77344, 24, 391.84375, 124.99219, 195.5625, 118.72656, 173.90625, 15.0625, 109.328125, 51.070313, 126.07031, 26.796875, 784.85156, 325.65625, 803.2578, 447.59375, 711.96875, 378.46875, 733.1406, 478.32813, 568.1719, 505, 548.60156, 406.03906, 379.67188, 505.9922, 334.14844, 395.92188, 272.4297, 491.22656, 195.77344, 349.79688, 179.34375, 457.28906, 108.609375, 390.3828, 171.78125, 262.53125, 71.03906, 286.3672, 72.96875, 213.22656)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6), PackedInt32Array(7, 6, 5, 8, 9), PackedInt32Array(9, 8, 10, 11), PackedInt32Array(12, 11, 10, 13, 14), PackedInt32Array(15, 12, 14, 16, 17), PackedInt32Array(18, 4, 3, 19), PackedInt32Array(20, 18, 19, 21, 22), PackedInt32Array(23, 20, 22, 24), PackedInt32Array(25, 23, 24, 26), PackedInt32Array(27, 25, 26, 28, 29), PackedInt32Array(30, 27, 29, 31, 32), PackedInt32Array(14, 30, 32, 16)])
-outlines = Array[PackedVector2Array]([PackedVector2Array(120, 18, 100, 47, 63, 212, 61, 288, 100, 396, 174, 466, 270, 501, 379, 516, 569, 515, 736, 488, 809, 456, 881, 384, 932, 288, 944, 188, 902, 97, 828, 54, 753, 29, 638, 14, 448, 13, 339, 14, 173, 5), PackedVector2Array(204, 129, 392, 135, 562, 127, 695, 140, 813, 183, 816, 241, 777, 319, 708, 369, 548, 396, 336, 386, 204, 342, 182, 262)])
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_rfo33"]
+vertices = PackedVector2Array(844.5469, 121.0625, 889.53906, 197.64063, 904.8594, 270.39844, 898.27344, 321.17188, 804.35156, 269.89063, 786.6719, 206.88281, 785.4219, 81.96094, 794.15625, 309.52344, 865.65625, 390.2422, 755.2422, 359.25, 816.0469, 441.7578, 770.4375, 463.60938, 707.6406, 378.71875, 711.90625, 480.1875, 579.78906, 396.9922, 641.8906, 490.04688, 574.5703, 496, 458.9922, 399, 349.40625, 496, 346.21875, 396.9922, 263.4297, 489.15625, 264.5625, 385.6172, 170.42188, 449.4297, 201.6875, 347.25, 116.96875, 401.71094, 82.63281, 337.79688, 181.54688, 313.6797, 72.13281, 267.17188, 172.86719, 271.39063, 77.578125, 237.15625, 175.3125, 251.86719, 124.078125, 143.20313, 199.97656, 206.82813, 179.3125, 94.640625, 223.60156, 184.34375, 253.46094, 64.78125, 280.57813, 163.22656, 368.64844, 51.976563, 389.22656, 149.02344, 484.2578, 49, 511.92188, 146, 616.6172, 49, 625.6094, 147.00781, 718.78906, 56.851563, 716.6797, 157.35156)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4, 5, 6), PackedInt32Array(7, 4, 3, 8), PackedInt32Array(9, 7, 8, 10, 11), PackedInt32Array(12, 9, 11, 13), PackedInt32Array(14, 12, 13, 15, 16), PackedInt32Array(17, 14, 16, 18), PackedInt32Array(19, 17, 18, 20), PackedInt32Array(21, 19, 20, 22), PackedInt32Array(23, 21, 22, 24, 25), PackedInt32Array(26, 23, 25, 27), PackedInt32Array(28, 26, 27, 29), PackedInt32Array(30, 28, 29, 31), PackedInt32Array(32, 30, 31, 33), PackedInt32Array(34, 32, 33, 35), PackedInt32Array(36, 34, 35, 37), PackedInt32Array(38, 36, 37, 39), PackedInt32Array(40, 38, 39, 41), PackedInt32Array(42, 40, 41, 43), PackedInt32Array(44, 42, 43, 6), PackedInt32Array(5, 44, 6)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(68, 234, 116, 137, 174, 86, 251, 55, 368, 42, 484, 39, 617, 39, 721, 47, 790, 73, 852, 114, 899, 194, 915, 270, 908, 324, 874, 396, 822, 450, 774, 473, 714, 490, 643, 500, 575, 506, 349, 506, 261, 499, 165, 458, 109, 408, 73, 341, 62, 267, 68, 234, 185, 255, 183, 271, 191, 310, 209, 340, 268, 376, 347, 387, 459, 389, 579, 387, 705, 369, 749, 351, 785, 305, 794, 270, 778, 213, 713, 167, 625, 157, 512, 156, 390, 159, 283, 173, 229, 193, 208, 213, 185, 255)])
 
 [node name="Track1" type="Node2D" unique_id=1394211933 node_paths=PackedStringArray("path")]
-modulate = Color(0.33767557, 0.33767557, 0.33767557, 1)
+position = Vector2(0, 8)
 script = ExtResource("1_t8wrf")
 path = NodePath("Path")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1405039798]
+offset_left = -366.0
+offset_top = -173.0
+offset_right = 1244.0
+offset_bottom = 717.0
+color = Color(0.19607843, 0.23137255, 0.4, 1)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1148166904]
 position = Vector2(494, 262)
 texture = ExtResource("2_ew8bl")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1437314214]
-navigation_polygon = SubResource("NavigationPolygon_d7nbx")
+navigation_polygon = SubResource("NavigationPolygon_rfo33")
 
 [node name="Path" type="Node" parent="." unique_id=1399851654]
 
 [node name="StartAndEnd" parent="Path" unique_id=1691725619 node_paths=PackedStringArray("track_1") groups=["Finish Waypoint"] instance=ExtResource("3_ew8bl")]
-position = Vector2(162, 75)
+position = Vector2(196, 152)
 script = ExtResource("4_d7nbx")
 racer_scene = ExtResource("5_n0wxp")
 track_1 = NodePath("../..")
 
 [node name="Waypoint2" parent="Path" unique_id=1384785616 instance=ExtResource("3_ew8bl")]
-position = Vector2(735, 86)
+position = Vector2(487, 102)
 
 [node name="Waypoint3" parent="Path" unique_id=1694196721 instance=ExtResource("3_ew8bl")]
-position = Vector2(873, 167)
+position = Vector2(776, 142)
 
 [node name="Waypoint4" parent="Path" unique_id=2108989886 instance=ExtResource("3_ew8bl")]
-position = Vector2(841, 337)
+position = Vector2(840, 310)
 
 [node name="Waypoint5" parent="Path" unique_id=821350947 instance=ExtResource("3_ew8bl")]
 position = Vector2(683, 440)
 
 [node name="Waypoint6" parent="Path" unique_id=715827279 instance=ExtResource("3_ew8bl")]
-position = Vector2(263, 430)
+position = Vector2(300, 446)
 
 [node name="Waypoint7" parent="Path" unique_id=949532545 instance=ExtResource("3_ew8bl")]
-position = Vector2(130, 331)
+position = Vector2(131, 322)

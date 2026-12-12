@@ -1,18 +1,57 @@
 [gd_scene format=3 uid="uid://clxhu3mqg6bf7"]
 
-[ext_resource type="Texture2D" uid="uid://d6urxkip8nxj" path="res://assets/sMenuRacer.png" id="1_kgfqx"]
+[ext_resource type="Texture2D" uid="uid://cpdbbbwjpqs2c" path="res://assets/sGlorbleMenu_strip2.png" id="1_kgfqx"]
+[ext_resource type="Texture2D" uid="uid://dngs0khmew5k3" path="res://assets/sGlorbleMenuHighlight_strip2.png" id="2_xu084"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xu084"]
+atlas = ExtResource("1_kgfqx")
+region = Rect2(0, 0, 400, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1x87"]
+atlas = ExtResource("1_kgfqx")
+region = Rect2(400, 0, 400, 500)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_kgfqx")
+"texture": SubResource("AtlasTexture_xu084")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d1x87")
 }],
 "loop": 1,
 "name": &"default",
-"speed": 5.0
+"speed": 4.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwxnh"]
+atlas = ExtResource("2_xu084")
+region = Rect2(0, 0, 400, 500)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eplpf"]
+atlas = ExtResource("2_xu084")
+region = Rect2(400, 0, 400, 500)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ouvh0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hwxnh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eplpf")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=2132936807]
 position = Vector2(-1, 0)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=803104576]
+sprite_frames = SubResource("SpriteFrames_ouvh0")
+autoplay = "default"

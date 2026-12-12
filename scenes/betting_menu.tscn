@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://d1v6hq02t30gq" path="res://scripts/betting_racer_parent.gd" id="2_4jk4y"]
 [ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scripts/carousel_container.gd" id="2_lheyw"]
 [ext_resource type="PackedScene" uid="uid://clxhu3mqg6bf7" path="res://scenes/betting_racer.tscn" id="3_lheyw"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="3_nl8fo"]
-[ext_resource type="Script" uid="uid://c63b12j1b662w" path="res://scripts/button_l.gd" id="4_nl8fo"]
-[ext_resource type="Script" uid="uid://bl7v0cd51hw70" path="res://scripts/button_r.gd" id="5_omkuj"]
+[ext_resource type="Texture2D" uid="uid://bb7b38w6tyh0s" path="res://assets/sArrow.png" id="6_rut32"]
+[ext_resource type="Texture2D" uid="uid://ckhtivtcwi6ow" path="res://assets/sArrowPress.png" id="7_akvhr"]
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="7_u6lju"]
+[ext_resource type="Texture2D" uid="uid://ij2hkhuswbn8" path="res://assets/sArrowHover.png" id="8_1pxs5"]
 [ext_resource type="Script" uid="uid://e6mx0vsluwsm" path="res://scripts/crank_button.gd" id="8_lbtb7"]
 [ext_resource type="Script" uid="uid://ci8qqclgvcyyx" path="res://scripts/start_race_button.gd" id="9_hd0s8"]
 [ext_resource type="Script" uid="uid://wlav48551xrr" path="res://scripts/crank_down_button.gd" id="9_jpcc4"]
@@ -42,37 +42,40 @@ offset_bottom = 40.0
 script = ExtResource("2_4jk4y")
 betting_racer_scene = ExtResource("3_lheyw")
 
-[node name="ButtonL" type="Button" parent="." unique_id=796460615 node_paths=PackedStringArray("carousel_container")]
+[node name="ButtonR" type="TextureButton" parent="." unique_id=1227216700]
 z_index = 100
-custom_maximum_size = Vector2(200, 200)
-offset_left = 330.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 600.0
 offset_top = 270.0
-offset_right = 466.0
-offset_bottom = 406.0
-scale = Vector2(0.65, 0.65)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-offset_transform_position = Vector2(330, 270)
-icon = ExtResource("3_nl8fo")
-icon_alignment = 1
-script = ExtResource("4_nl8fo")
-carousel_container = NodePath("../Control/CarouselContainer")
+offset_right = 792.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_rut32")
+texture_pressed = ExtResource("7_akvhr")
+texture_hover = ExtResource("8_1pxs5")
 
-[node name="ButtonR" type="Button" parent="." unique_id=1485688155 node_paths=PackedStringArray("carousel_container")]
+[node name="ButtonL" type="TextureButton" parent="." unique_id=1962359631]
 z_index = 100
-custom_maximum_size = Vector2(200, 200)
-offset_left = 630.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 168.0
 offset_top = 270.0
-offset_right = 766.0
-offset_bottom = 406.0
-scale = Vector2(0.65, 0.65)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-offset_transform_position = Vector2(330, 270)
-icon = ExtResource("3_nl8fo")
-icon_alignment = 1
-script = ExtResource("5_omkuj")
-carousel_container = NodePath("../Control/CarouselContainer")
+offset_right = 360.0
+offset_bottom = 380.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("6_rut32")
+texture_pressed = ExtResource("7_akvhr")
+texture_hover = ExtResource("8_1pxs5")
+flip_h = true
 
 [node name="Crank" type="Button" parent="." unique_id=2133404181 node_paths=PackedStringArray("carousel_container")]
 z_index = 100
@@ -133,8 +136,8 @@ carousel_container = NodePath("../Control/CarouselContainer")
 
 [node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("13_ujhe5")]
 
-[connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
-[connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]
+[connection signal="pressed" from="ButtonR" to="Control/CarouselContainer" method="_right"]
+[connection signal="pressed" from="ButtonL" to="Control/CarouselContainer" method="_left"]
 [connection signal="pressed" from="Crank" to="Crank" method="_on_pressed"]
 [connection signal="pressed" from="CrankDown" to="CrankDown" method="_on_pressed"]
 [connection signal="pressed" from="StartRace" to="StartRace" method="_on_pressed"]

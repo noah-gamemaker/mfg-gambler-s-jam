@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://gcg6dw0clbrk"]
 
 [ext_resource type="PackedScene" uid="uid://b28v6nlems6o4" path="res://scenes/track_1.tscn" id="1_qhjtg"]
+[ext_resource type="Texture2D" uid="uid://du1mfuj8diy42" path="res://assets/sFlag.png" id="2_krhw7"]
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="2_qhjtg"]
 [ext_resource type="Script" uid="uid://ud6x8f2honsh" path="res://scenes/racer_result_label.gd" id="3_hsvd5"]
 [ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="4_ngonc"]
+[ext_resource type="Texture2D" uid="uid://bgep4q5dyvtjw" path="res://assets/sTool1.png" id="5_5waur"]
 [ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scripts/carousel_container.gd" id="5_fmaf7"]
-[ext_resource type="Texture2D" uid="uid://cjxc4rk0k14xt" path="res://icon.svg" id="7_327ud"]
 [ext_resource type="Script" uid="uid://bg8bjbx5ijg6e" path="res://scenes/tool.gd" id="7_cm6q0"]
-[ext_resource type="Script" uid="uid://c63b12j1b662w" path="res://scripts/button_l.gd" id="8_rlnwa"]
-[ext_resource type="Script" uid="uid://bl7v0cd51hw70" path="res://scripts/button_r.gd" id="9_rlnwa"]
+[ext_resource type="Texture2D" uid="uid://bb7b38w6tyh0s" path="res://assets/sArrow.png" id="8_krhw7"]
+[ext_resource type="Texture2D" uid="uid://ckhtivtcwi6ow" path="res://assets/sArrowPress.png" id="9_x677m"]
 [ext_resource type="Script" uid="uid://diq3crrldniv7" path="res://scenes/tool_manager.gd" id="10_7ly7e"]
+[ext_resource type="Texture2D" uid="uid://ij2hkhuswbn8" path="res://assets/sArrowHover.png" id="10_820de"]
 [ext_resource type="PackedScene" uid="uid://cyfvhiijxtlbi" path="res://scenes/explosion.tscn" id="11_fgq56"]
 [ext_resource type="PackedScene" uid="uid://5n3jcu6o786v" path="res://scenes/slow_zone.tscn" id="12_cm6q0"]
 [ext_resource type="PackedScene" uid="uid://cqilcxawd3b4m" path="res://scenes/banana_peel.tscn" id="13_juiru"]
@@ -21,12 +23,16 @@
 
 [node name="TrackCollision" type="Area2D" parent="Track1" unique_id=241462263]
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Track1/TrackCollision" unique_id=664205909]
-position = Vector2(494, 262)
-polygon = PackedVector2Array(-334, -259, -334, -257.8, -341.2, -257, -347.4, -257, -362.4, -250, -364.8, -250, -380.9, -235, -382.2, -235, -390.2, -220, -391.5, -220, -405.4, -177, -406.6, -177, -422.5, -107, -423.7, -107, -436, -31.199997, -436, 20.200012, -432, 39.399994, -432, 44.299988, -417, 89.29999, -417, 92.5, -401, 123.5, -401, 125.70001, -379, 154.6, -379, 156.9, -356, 178.79999, -356, 180, -336, 193.9, -336, 195.20001, -298, 214.20001, -298, 215.4, -261, 229.4, -261, 230.6, -201, 245.5, -201, 246.79999, -92, 258.8, -92, 260, 21.100006, 260, 72.20001, 256, 90.099976, 256, 162.20001, 247, 170.20001, 247, 202.40002, 240, 207.40002, 240, 256.40002, 222, 259.40002, 222, 292.40002, 207, 294.59998, 207, 319.59998, 191, 321.8, 191, 345.90002, 169, 347.90002, 169, 369.8, 146, 371, 146, 395, 114, 396.2, 114, 424.2, 60, 425.40002, 60, 442, 6, 443, 2, 443, -1, 316.7, -6, 308, 13.600006, 308, 15.299988, 302, 23, 300.8, 23, 287, 50.5, 287, 52.200012, 257, 83.20001, 233, 96.79999, 233, 97.5, 213, 104.600006, 213, 105.5, 179, 116.5, 179, 117.20001, 154, 121.29999, 154, 122.100006, 86, 129.20001, 86, 130.1, 6.899994, 135, -75.70001, 135, -175.9, 122, -184.70001, 122, -210.70001, 114, -214.70001, 114, -248.6, 99, -251.4, 99, -277.4, 82, -278.9, 82, -290.9, 64, -291.6, 64, -302.6, 36, -303.3, 36, -310.4, 3, -309, -27.899994, -309, -39, -287, -130.8, -287, -132.9, -235, -128.2, -235, -127, -178, -126.100006, -178, -125, -7, -128, -7, -129, 147, -125, 158.70001, -125, 217.79999, -116, 223.70001, -116, 271.7, -100, 274.5, -100, 308.5, -82, 309.90002, -82, 317, -6, 443, -1, 432, -118.399994, 432, -120.600006, 415, -148.6, 415, -150.8, 387, -180.9, 387, -182.2, 333, -210.3, 333, -211.4, 314, -218.5, 314, -219.5, 252, -237.5, 252, -238.8, 150, -250.8, 150, -252, 61, -254, -23, -254, -108.100006, -250, -161.9, -250, -196.9, -252, -218.79999, -252, -273, -257.9, -273, -259)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Track1/TrackCollision" unique_id=1504944809]
+polygon = PackedVector2Array(890, 197, 846, 120, 784, 81, 717, 56, 616, 49, 484, 48, 369, 52, 255, 65, 180, 95, 125, 144, 78, 236, 73, 268, 82, 336, 116, 401, 171, 450, 264, 489, 351, 496, 576, 496, 714, 481, 771, 463, 816, 443, 865, 390, 898, 321, 906, 268, 805, 269, 795, 310, 756, 360, 708, 379, 580, 398, 459, 398, 346, 397, 266, 385, 200, 345, 181, 311, 173, 271, 176, 250, 201, 207, 225, 184, 281, 163, 390, 149, 512, 147, 627, 147, 718, 157, 787, 207, 805, 269, 906, 268)
 
 [node name="YSort" type="Node2D" parent="." unique_id=801573366]
 y_sort_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="YSort" unique_id=446807145]
+position = Vector2(221, 144)
+texture = ExtResource("2_krhw7")
+offset = Vector2(6, -15)
 
 [node name="RacerResultLabel" type="RichTextLabel" parent="." unique_id=247971972 node_paths=PackedStringArray("timer")]
 anchors_preset = 1
@@ -59,7 +65,7 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(480, 270)
 
 [node name="CarouselContainer" type="Node2D" parent="Control" unique_id=1785267857 node_paths=PackedStringArray("position_offset_node")]
-position = Vector2(341, 5)
+position = Vector2(364, 5)
 script = ExtResource("5_fmaf7")
 spacing = 58.0
 wraparound_enabled = true
@@ -94,6 +100,7 @@ scale = Vector2(0.5, 0.5)
 [node name="Sprite2D" type="Sprite2D" parent="Control/CarouselContainer/Control/Node2D" unique_id=1449817991]
 z_index = -1
 scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_5waur")
 script = ExtResource("7_cm6q0")
 tool_number = 2
 
@@ -103,6 +110,7 @@ z_index = 1
 [node name="Sprite2D" type="Sprite2D" parent="Control/CarouselContainer/Control/Node2D2" unique_id=279203954]
 z_index = -1
 scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_5waur")
 script = ExtResource("7_cm6q0")
 tool_number = 1
 
@@ -114,39 +122,45 @@ scale = Vector2(0.5, 0.5)
 [node name="Sprite2D" type="Sprite2D" parent="Control/CarouselContainer/Control/Node2D3" unique_id=2139807737]
 z_index = -1
 scale = Vector2(0.7, 0.7)
+texture = ExtResource("5_5waur")
 script = ExtResource("7_cm6q0")
 
-[node name="ButtonL" type="Button" parent="." unique_id=862997675 node_paths=PackedStringArray("carousel_container")]
+[node name="ButtonR" type="TextureButton" parent="." unique_id=1804124736]
 z_index = 100
-custom_maximum_size = Vector2(200, 200)
-offset_left = 688.0
-offset_top = 475.0
-offset_right = 824.0
-offset_bottom = 611.0
-scale = Vector2(0.35, 0.35)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-offset_transform_position = Vector2(330, 270)
-icon = ExtResource("7_327ud")
-icon_alignment = 1
-script = ExtResource("8_rlnwa")
-carousel_container = NodePath("../Control/CarouselContainer")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 380.0
+offset_top = 200.0
+offset_right = 572.0
+offset_bottom = 310.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("8_krhw7")
+texture_pressed = ExtResource("9_x677m")
+texture_hover = ExtResource("10_820de")
 
-[node name="ButtonR" type="Button" parent="." unique_id=1977382756 node_paths=PackedStringArray("carousel_container")]
+[node name="ButtonL" type="TextureButton" parent="." unique_id=1480853401]
 z_index = 100
-custom_maximum_size = Vector2(200, 200)
-offset_left = 897.0
-offset_top = 472.0
-offset_right = 1033.0
-offset_bottom = 608.0
-scale = Vector2(0.35, 0.35)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-offset_transform_position = Vector2(330, 270)
-icon = ExtResource("7_327ud")
-icon_alignment = 1
-script = ExtResource("9_rlnwa")
-carousel_container = NodePath("../Control/CarouselContainer")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 254.0
+offset_top = 201.0
+offset_right = 446.0
+offset_bottom = 311.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+texture_normal = ExtResource("8_krhw7")
+texture_pressed = ExtResource("9_x677m")
+texture_hover = ExtResource("10_820de")
+flip_h = true
 
 [node name="ToolManager" type="Node2D" parent="." unique_id=1680693429 node_paths=PackedStringArray("carousel_container", "race_view", "cursor", "track_collision")]
 script = ExtResource("10_7ly7e")
@@ -163,5 +177,5 @@ banana_scene = ExtResource("13_juiru")
 [node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
 
 [connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]
-[connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]
-[connection signal="pressed" from="ButtonR" to="ButtonR" method="_on_pressed"]
+[connection signal="pressed" from="ButtonR" to="Control/CarouselContainer" method="_right"]
+[connection signal="pressed" from="ButtonL" to="Control/CarouselContainer" method="_left"]
