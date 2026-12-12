@@ -23,7 +23,7 @@ func _physics_process(delta: float) -> void:
 			
 		text += str(results_racer_text[i], "\n")
 	
-	if !started_timer && results_racer_text.size() == 8:
+	if !started_timer && results_racer_text.size() == get_tree().get_nodes_in_group("Racer").size():
 		timer.start()
 		started_timer = true
 

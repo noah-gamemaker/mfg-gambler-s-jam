@@ -9,6 +9,10 @@
 [ext_resource type="Script" uid="uid://bg8bjbx5ijg6e" path="res://scenes/tool.gd" id="7_cm6q0"]
 [ext_resource type="Script" uid="uid://c63b12j1b662w" path="res://scripts/button_l.gd" id="8_rlnwa"]
 [ext_resource type="Script" uid="uid://bl7v0cd51hw70" path="res://scripts/button_r.gd" id="9_rlnwa"]
+[ext_resource type="Script" uid="uid://diq3crrldniv7" path="res://scenes/tool_manager.gd" id="10_7ly7e"]
+[ext_resource type="PackedScene" uid="uid://cyfvhiijxtlbi" path="res://scenes/explosion.tscn" id="11_fgq56"]
+[ext_resource type="PackedScene" uid="uid://5n3jcu6o786v" path="res://scenes/slow_zone.tscn" id="12_cm6q0"]
+[ext_resource type="PackedScene" uid="uid://cqilcxawd3b4m" path="res://scenes/banana_peel.tscn" id="13_juiru"]
 
 [node name="RaceView" type="Node" unique_id=1821139247]
 
@@ -138,6 +142,14 @@ icon = ExtResource("7_327ud")
 icon_alignment = 1
 script = ExtResource("9_rlnwa")
 carousel_container = NodePath("../Control/CarouselContainer")
+
+[node name="ToolManager" type="Node2D" parent="." unique_id=1680693429 node_paths=PackedStringArray("carousel_container", "race_view")]
+script = ExtResource("10_7ly7e")
+carousel_container = NodePath("../Control/CarouselContainer")
+race_view = NodePath("..")
+explosion_scene = ExtResource("11_fgq56")
+slowzone_scene = ExtResource("12_cm6q0")
+banana_scene = ExtResource("13_juiru")
 
 [connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]
 [connection signal="pressed" from="ButtonL" to="ButtonL" method="_on_pressed"]

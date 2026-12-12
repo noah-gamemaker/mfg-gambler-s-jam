@@ -80,22 +80,20 @@ func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 func race_finished() -> void:
 	race_finished_check = true
 	
-	var placement_result_table: Array[int] = [
-		2,
+	var placement_result_table: Array[float] = [
+		2.0,
 		1.5,
-		1,
+		1.0,
 		0.5,
-		0,
-		0,
-		0,
-		0,
+		0.0,
+		0.0,
+		0.0,
+		0.0,
 	]
 	
-	var results_racer_bet_amount: Array[int] = []
-	var results_racer_placement: Array[int] = []
 	racer_result_label.results_racer_bet_amount.append(bet_amount)
 	var racer_placement: int = racer_result_label.results_racer_placement.size()+1
 	racer_result_label.results_racer_placement.append(racer_placement)
 	racer_result_label.results_racer_text.append("test")
 	racer_result_label.results_racer_money_gained.append(ceil(bet_amount * placement_result_table[racer_placement-1]))
-	Global.cash_moneys += bet_amount * placement_result_table[racer_placement-1]
+	Global.cash_moneys += ceil(bet_amount * placement_result_table[racer_placement-1])

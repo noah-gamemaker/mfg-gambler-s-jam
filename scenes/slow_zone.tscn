@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://5n3jcu6o786v"]
+
+[ext_resource type="Script" uid="uid://h8qrnvc1mdso" path="res://scenes/slow_zone.gd" id="1_elogu"]
+[ext_resource type="Texture2D" uid="uid://16ki6drjek5i" path="res://assets/sExplosion_strip6.png" id="2_lxnbx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6r4ut"]
+radius = 70.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tcjw8"]
+atlas = ExtResource("2_lxnbx")
+region = Rect2(0, 0, 85, 85)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_csrje"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tcjw8")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SlowZone" type="Area2D" unique_id=693867058]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_elogu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=774709822]
+shape = SubResource("CircleShape2D_6r4ut")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=923833456]
+modulate = Color(0, 0.8156863, 1, 0.3647059)
+position = Vector2(-1.4999981, -1.4999915)
+scale = Vector2(2.1058824, 2.1294117)
+sprite_frames = SubResource("SpriteFrames_csrje")

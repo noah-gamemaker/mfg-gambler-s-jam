@@ -68,3 +68,10 @@ func _right() -> void:
 	selected_index += 1
 	if selected_index > position_offset_node.get_child_count()-1:
 		selected_index = 0
+
+func get_tool_number() -> int:
+	for i in position_offset_node.get_children():
+		if i.get_index() == selected_index:
+			for child in i.get_children():
+				return child.tool_number
+	return -100

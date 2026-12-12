@@ -9,6 +9,7 @@ var smoothness: float = 10.0
 var hover: bool = false
 
 func _ready() -> void:
+	Area2D
 	area.mouse_entered.connect(func(): hover = true)
 	area.mouse_exited.connect(func(): hover = false)
 
