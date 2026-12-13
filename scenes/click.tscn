@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://wesdy1jh4jeg"]
+
+[ext_resource type="AudioStream" uid="uid://68dmq5uhmqni" path="res://assets/click.wav" id="1_jw2gn"]
+
+[node name="Click" type="AudioStreamPlayer" unique_id=1413041697]
+stream = ExtResource("1_jw2gn")
+volume_db = -20.0

@@ -18,6 +18,9 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://biwavfd82mxke"
+MenuTheme="*uid://vx7ylqpdr82f"
+RaceTheme="*uid://ck4vrj3otoslc"
+Click="*uid://wesdy1jh4jeg"
 
 [display]
 
@@ -25,7 +28,7 @@ window/size/viewport_width=960
 window/size/viewport_height=540
 window/size/window_width_override=1280
 window/size/window_height_override=720
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 
 [global_group]
 

@@ -30,9 +30,10 @@ offset_right = 40.0
 offset_bottom = 40.0
 alignment = 1
 
-[node name="ToolSprite" parent="HBoxContainer" unique_id=597732645 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+[node name="ToolSprite" parent="HBoxContainer" unique_id=597732645 node_paths=PackedStringArray("description_label", "cursor") instance=ExtResource("2_mjoky")]
 position = Vector2(-200, 0)
 description_label = NodePath("Description")
+cursor = NodePath("../../Cursor")
 
 [node name="Description" type="RichTextLabel" parent="HBoxContainer/ToolSprite" unique_id=2013329018]
 top_level = true
@@ -56,8 +57,9 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ToolSprite2" parent="HBoxContainer" unique_id=481643351 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+[node name="ToolSprite2" parent="HBoxContainer" unique_id=481643351 node_paths=PackedStringArray("description_label", "cursor") instance=ExtResource("2_mjoky")]
 description_label = NodePath("Description")
+cursor = NodePath("../../Cursor")
 
 [node name="Description" type="RichTextLabel" parent="HBoxContainer/ToolSprite2" unique_id=5918005]
 top_level = true
@@ -80,9 +82,10 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ToolSprite3" parent="HBoxContainer" unique_id=816304854 node_paths=PackedStringArray("description_label") instance=ExtResource("2_mjoky")]
+[node name="ToolSprite3" parent="HBoxContainer" unique_id=816304854 node_paths=PackedStringArray("description_label", "cursor") instance=ExtResource("2_mjoky")]
 position = Vector2(200, 0)
 description_label = NodePath("Description")
+cursor = NodePath("../../Cursor")
 
 [node name="Description" type="RichTextLabel" parent="HBoxContainer/ToolSprite3" unique_id=1549452383]
 top_level = true

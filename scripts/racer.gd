@@ -7,10 +7,28 @@ extends CharacterBody2D
 @export var current_waypoint: int = 1
 var track: Node
 @export var animated_sprite_2d: AnimatedSprite2D
+@export var outline: AnimatedSprite2D
 @export var navigation_agent_2d: NavigationAgent2D
 @export var recalc_timer: Timer
 @export var bet_amount_label: RichTextLabel
 @onready var racer_result_label: RichTextLabel = get_node("/root/RaceView/RacerResultLabel")
+
+@onready var footstep_1: AudioStreamPlayer = $Footstep1
+@onready var footstep_2: AudioStreamPlayer = $Footstep2
+@onready var footstep_3: AudioStreamPlayer = $Footstep3
+@onready var footstep_4: AudioStreamPlayer = $Footstep4
+
+@onready var glorble_noise_1: AudioStreamPlayer = $GlorbleNoise1
+@onready var glorble_noise_2: AudioStreamPlayer = $GlorbleNoise2
+@onready var glorble_noise_3: AudioStreamPlayer = $GlorbleNoise3
+@onready var glorble_noise_4: AudioStreamPlayer = $GlorbleNoise4
+@onready var glorble_noise_5: AudioStreamPlayer = $GlorbleNoise5
+
+@onready var glorble_win_1: AudioStreamPlayer = $GlorbleWin1
+@onready var glorble_win_2: AudioStreamPlayer = $GlorbleWin2
+@onready var glorble_win_3: AudioStreamPlayer = $GlorbleWin3
+
+var noise_timer: float = randf_range(0.0, 16.0)
 
 var bet_amount: int = 0
 var colour: Color = Color.WHITE
@@ -27,8 +45,10 @@ func set_target_position_mod(value: Vector2) -> void:
 func _ready() -> void:
 	animated_sprite_2d.modulate = colour
 	if bet_amount > 0:
+		outline.modulate = Color.WHITE
 		bet_amount_label.text = str("[wave]", bet_amount, "$")
 	else:
+		outline.modulate = Color.BLACK
 		bet_amount_label.queue_free()
 	
 	recalc_timer.timeout.connect(_on_recalc_timer_timeout)
@@ -40,6 +60,26 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	stun -= delta
+	noise_timer -= delta
+	
+	if noise_timer <= 0.0:
+		noise_timer = randf_range(5.0, 16.0)
+		var noise: int = randi_range(1, 5)
+		if noise == 1:
+			glorble_noise_1.pitch_scale = randf_range(0.8, 1.2)
+			glorble_noise_1.play()
+		if noise == 2:
+			glorble_noise_2.pitch_scale = randf_range(0.8, 1.2)
+			glorble_noise_2.play()
+		if noise == 3:
+			glorble_noise_3.pitch_scale = randf_range(0.8, 1.2)
+			glorble_noise_3.play()
+		if noise == 4:
+			glorble_noise_4.pitch_scale = randf_range(0.8, 1.2)
+			glorble_noise_4.play()
+		if noise == 5:
+			glorble_noise_5.pitch_scale = randf_range(0.8, 1.2)
+			glorble_noise_5.play()
 	
 	movement_speed += randf_range(-5, 5)
 	movement_speed = clamp(movement_speed, 30.0, 120.0)
@@ -49,13 +89,32 @@ func _physics_process(delta: float) -> void:
 	if stun > 0.0:
 		anim_speed = 0
 	
+	outline.play("walk", anim_speed)
 	animated_sprite_2d.play("walk", anim_speed)
+	outline.frame = animated_sprite_2d.frame
+	
+	if animated_sprite_2d.frame_changed:
+		if animated_sprite_2d.frame == 1 or animated_sprite_2d.frame == 5:
+			var footstep: int = randi_range(1, 4)
+			if footstep == 1:
+				footstep_1.pitch_scale = randf_range(1.5, 2)
+				footstep_1.play()
+			if footstep == 2:
+				footstep_2.pitch_scale = randf_range(1.5, 2)
+				footstep_2.play()
+			if footstep == 3:
+				footstep_3.pitch_scale = randf_range(1.5, 2)
+				footstep_3.play()
+			if footstep == 4:
+				footstep_4.pitch_scale = randf_range(1.5, 2)
+				footstep_4.play()
 	
 	var next_path_pos = navigation_agent_2d.get_next_path_position()
 	
 	target_position_mod.x += randf_range(-clamp_distance_increase/2, clamp_distance_increase/2)
 	target_position_mod.y += randf_range(-clamp_distance_increase/2, clamp_distance_increase/2)
 	
+	outline.flip_h = velocity.x < 0.0
 	animated_sprite_2d.flip_h = velocity.x < 0.0
 	
 	var target_velocity = global_position.direction_to(next_path_pos) * movement_speed
@@ -89,6 +148,17 @@ func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
 		move_and_slide()
 
 func race_finished() -> void:
+	var noise: int = randi_range(1, 3)
+	if noise == 1:
+		glorble_win_1.pitch_scale = randf_range(0.8, 1.2)
+		glorble_win_1.play()
+	if noise == 2:
+		glorble_win_2.pitch_scale = randf_range(0.8, 1.2)
+		glorble_win_2.play()
+	if noise == 3:
+		glorble_win_3.pitch_scale = randf_range(0.8, 1.2)
+		glorble_win_3.play()
+	
 	race_finished_check = true
 	
 	var placement_result_table: Array[float] = [

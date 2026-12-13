@@ -1,8 +1,85 @@
 [gd_scene format=3 uid="uid://rgfctlbokvln"]
 
 [ext_resource type="Script" uid="uid://cisyighd1310q" path="res://scripts/racer.gd" id="1_lacpj"]
+[ext_resource type="AudioStream" uid="uid://c45aln7cjtv07" path="res://assets/glorble_noise_1.wav" id="2_blwqw"]
 [ext_resource type="Texture2D" uid="uid://dsyh4m15t7ryx" path="res://assets/sGlorbleWalk_strip8.png" id="2_gq0vh"]
+[ext_resource type="AudioStream" uid="uid://b243nuh62hh2u" path="res://assets/footstep_1.wav" id="2_l8chx"]
+[ext_resource type="Texture2D" uid="uid://t8qyh11fjibr" path="res://assets/sGlorbleWalkOutline_strip8.png" id="2_lwnh1"]
+[ext_resource type="AudioStream" uid="uid://dvmj526i4i0ni" path="res://assets/glorble_win_1.wav" id="2_to8cq"]
+[ext_resource type="AudioStream" uid="uid://eg234hkfnp4e" path="res://assets/glorble_win_2.wav" id="3_2fgw3"]
+[ext_resource type="AudioStream" uid="uid://xerxey13vbk6" path="res://assets/glorble_noise_2.wav" id="3_5kjlk"]
+[ext_resource type="AudioStream" uid="uid://7fn3g6wrtty1" path="res://assets/footstep_2.wav" id="3_lp2vr"]
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="3_lwnh1"]
+[ext_resource type="AudioStream" uid="uid://ui24ug5lf71x" path="res://assets/glorble_noise_3.wav" id="4_4u4fr"]
+[ext_resource type="AudioStream" uid="uid://0l5wcpilvoww" path="res://assets/footstep_3.wav" id="4_lsfo7"]
+[ext_resource type="AudioStream" uid="uid://ublcw5m8jw6t" path="res://assets/glorble_win_3.wav" id="4_s1oqd"]
+[ext_resource type="AudioStream" uid="uid://b1celnh0gtdf3" path="res://assets/footstep_4.wav" id="5_omip6"]
+[ext_resource type="AudioStream" uid="uid://b7cvn0okw5o40" path="res://assets/glorble_noise_4.wav" id="5_to8cq"]
+[ext_resource type="AudioStream" uid="uid://dpptsldfeap32" path="res://assets/glorble_noise_5.wav" id="6_2fgw3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3dei2"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(0, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blwqw"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(22, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kjlk"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(44, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4u4fr"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(66, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_to8cq"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(88, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2fgw3"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(110, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1oqd"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(132, 0, 22, 27)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcves"]
+atlas = ExtResource("2_lwnh1")
+region = Rect2(154, 0, 22, 27)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nlnpb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3dei2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blwqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kjlk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4u4fr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_to8cq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2fgw3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1oqd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcves")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 9.0
+}]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lwnh1"]
 atlas = ExtResource("2_gq0vh")
@@ -71,14 +148,61 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_lacpj"]
 radius = 7.0
 
-[node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "navigation_agent_2d", "recalc_timer", "bet_amount_label") groups=["Racer"]]
+[node name="Racer" type="CharacterBody2D" unique_id=1588336599 node_paths=PackedStringArray("animated_sprite_2d", "outline", "navigation_agent_2d", "recalc_timer", "bet_amount_label") groups=["Racer"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_lacpj")
 animated_sprite_2d = NodePath("AnimatedSprite2D")
+outline = NodePath("Outline")
 navigation_agent_2d = NodePath("NavigationAgent2D")
 recalc_timer = NodePath("RecalcTimer")
 bet_amount_label = NodePath("BetAmount")
+
+[node name="GlorbleWin1" type="AudioStreamPlayer" parent="." unique_id=362699738]
+stream = ExtResource("2_to8cq")
+
+[node name="GlorbleWin2" type="AudioStreamPlayer" parent="." unique_id=1922260617]
+stream = ExtResource("3_2fgw3")
+
+[node name="GlorbleWin3" type="AudioStreamPlayer" parent="." unique_id=604193970]
+stream = ExtResource("4_s1oqd")
+
+[node name="GlorbleNoise1" type="AudioStreamPlayer" parent="." unique_id=294566525]
+stream = ExtResource("2_blwqw")
+
+[node name="GlorbleNoise2" type="AudioStreamPlayer" parent="." unique_id=1412568610]
+stream = ExtResource("3_5kjlk")
+
+[node name="GlorbleNoise3" type="AudioStreamPlayer" parent="." unique_id=1662711235]
+stream = ExtResource("4_4u4fr")
+
+[node name="GlorbleNoise4" type="AudioStreamPlayer" parent="." unique_id=1051345401]
+stream = ExtResource("5_to8cq")
+
+[node name="GlorbleNoise5" type="AudioStreamPlayer" parent="." unique_id=1909905961]
+stream = ExtResource("6_2fgw3")
+
+[node name="Footstep1" type="AudioStreamPlayer" parent="." unique_id=1973499089]
+stream = ExtResource("2_l8chx")
+volume_db = -10.0
+
+[node name="Footstep2" type="AudioStreamPlayer" parent="." unique_id=1882517313]
+stream = ExtResource("3_lp2vr")
+volume_db = -10.0
+
+[node name="Footstep3" type="AudioStreamPlayer" parent="." unique_id=344380123]
+stream = ExtResource("4_lsfo7")
+volume_db = -10.0
+
+[node name="Footstep4" type="AudioStreamPlayer" parent="." unique_id=1536540280]
+stream = ExtResource("5_omip6")
+volume_db = -10.0
+
+[node name="Outline" type="AnimatedSprite2D" parent="." unique_id=809365631]
+modulate = Color(0, 0, 0, 1)
+position = Vector2(-1, -12)
+sprite_frames = SubResource("SpriteFrames_nlnpb")
+animation = &"walk"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11262606]
 sprite_frames = SubResource("SpriteFrames_g4v7s")

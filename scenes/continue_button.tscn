@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cppo2clikwxms"]
 
 [ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_oul88"]
+[ext_resource type="Script" uid="uid://8w1yghjaaxwg" path="res://scenes/continue_button.gd" id="2_oul88"]
 
 [node name="Button" type="Button" unique_id=1478545111]
 z_index = 4000
@@ -10,3 +11,6 @@ offset_right = 544.0
 offset_bottom = 510.0
 theme = ExtResource("1_oul88")
 text = "Continue"
+script = ExtResource("2_oul88")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

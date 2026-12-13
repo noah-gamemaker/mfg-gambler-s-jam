@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://vx7ylqpdr82f"]
+
+[ext_resource type="AudioStream" uid="uid://bmuom4atpq3bq" path="res://assets/629165__holizna__lofi-organ-loop-88-bpm.wav" id="1_i174m"]
+
+[node name="MenuTheme" type="AudioStreamPlayer" unique_id=366556276]
+stream = ExtResource("1_i174m")
+volume_db = -10.0
+autoplay = true
+stream_paused = true

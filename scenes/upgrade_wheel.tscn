@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="10_cepjj"]
 [ext_resource type="Script" uid="uid://dj2c3knb511gu" path="res://scenes/play_button_tools.gd" id="11_cepjj"]
 [ext_resource type="Script" uid="uid://fbckm1fsk173" path="res://scenes/spins_left.gd" id="12_7fed0"]
+[ext_resource type="AudioStream" uid="uid://68dmq5uhmqni" path="res://assets/click.wav" id="15_wrjug"]
 
 [node name="UpgradeScreen" type="Node2D" unique_id=458298401]
 
@@ -104,5 +105,10 @@ grow_vertical = 2
 theme = ExtResource("4_ky2kg")
 text = "Spin"
 
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1133631823]
+stream = ExtResource("15_wrjug")
+volume_db = -20.0
+
 [connection signal="pressed" from="PlayButton" to="PlayButton" method="_on_pressed"]
 [connection signal="pressed" from="Button" to="UpgradeWheel" method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="Click" method="play"]

@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://ddcx8ec8y3kdw" path="res://scripts/bet_amount_label.gd" id="10_2degp"]
 [ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="12_oc1xb"]
 [ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="13_ujhe5"]
+[ext_resource type="AudioStream" uid="uid://68dmq5uhmqni" path="res://assets/click.wav" id="14_rut32"]
 
 [node name="BettingMenu" type="Node2D" unique_id=1449966170]
 
@@ -136,8 +137,16 @@ carousel_container = NodePath("../Control/CarouselContainer")
 
 [node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("13_ujhe5")]
 
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=279077258]
+stream = ExtResource("14_rut32")
+volume_db = -20.0
+
 [connection signal="pressed" from="ButtonR" to="Control/CarouselContainer" method="_right"]
+[connection signal="pressed" from="ButtonR" to="Click" method="play"]
 [connection signal="pressed" from="ButtonL" to="Control/CarouselContainer" method="_left"]
+[connection signal="pressed" from="ButtonL" to="Click" method="play"]
 [connection signal="pressed" from="Crank" to="Crank" method="_on_pressed"]
+[connection signal="pressed" from="Crank" to="Click" method="play"]
 [connection signal="pressed" from="CrankDown" to="CrankDown" method="_on_pressed"]
+[connection signal="pressed" from="CrankDown" to="Click" method="play"]
 [connection signal="pressed" from="StartRace" to="StartRace" method="_on_pressed"]

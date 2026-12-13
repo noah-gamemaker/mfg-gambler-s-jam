@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ck4vrj3otoslc"]
+
+[ext_resource type="AudioStream" uid="uid://h2e1kg5civ5u" path="res://assets/251461__joshuaempyre__arcade-music-loop.wav" id="1_de8d2"]
+
+[node name="RaceTheme" type="AudioStreamPlayer" unique_id=1893905287]
+stream = ExtResource("1_de8d2")
+volume_db = -30.0

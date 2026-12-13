@@ -20,6 +20,9 @@ var angle: float = (360/Global.upgrade_amount)
 var start_rot_deg: float = 17
 
 func _ready() -> void:
+	RaceTheme.stop()
+	MenuTheme.play()
+	
 	rotation_degrees = start_rot_deg
 	for i in Global.upgrade_amount:
 		var new_desc_label: RichTextLabel = desc_scene.instantiate()
@@ -76,7 +79,7 @@ func _draw() -> void:
 	var colors: Array[Color] = [Color.YELLOW, Color.BLUE, Color.RED, Color.ORANGE, Color.PURPLE]
 	draw_circle(Vector2.ZERO, 180, Color.WHITE, true, 360, false)
 	for i in Global.upgrade_amount:
-		draw_arc(Vector2.ZERO, 75, deg_to_rad(angle*i), deg_to_rad((angle) * (i + 1)), 50, colors[i], 150)
+		draw_arc(Vector2.ZERO, 75, deg_to_rad(angle*i), deg_to_rad((angle + 0.5) * (i + 1)), 50, colors[i], 150)
 	
 func _on_button_pressed() -> void:
 	if Global.cash_moneys >= 8 && spins_left > 0:

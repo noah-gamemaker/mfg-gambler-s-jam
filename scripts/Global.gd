@@ -14,16 +14,16 @@ var tool_textures: Array[Texture2D] = [
 	load("res://assets/sTool3.png"),
 ]
 var tool_descriptions: Array[String] = [
-	"Hold left click to charge up and shoot a bullet at the crosshair",
-	"Press left click to spawn a zone that makes all glorbles in it have 50% speed reduction",
-	"Press left click to spawn a banana peel that can stun a glorble",
+	"Hold left click to charge up and shoot a bullet at the crosshair\n1 Use",
+	"Press left click to spawn a zone that makes all glorbles in it have 50% speed reduction\n2 Uses",
+	"Press left click to spawn a banana peel that can stun a glorble\n3 Uses",
 ]
 var upgrade_amount: int = 5
 # [Color.YELLOW, Color.BLUE, Color.RED, Color.ORANGE, Color.PURPLE]
 var upgrade_desc: Array[String] = [
 	"[wave]You got... \n'Double cash moneys!'",
 	"[wave]You got... \n'Nothing!'",
-	"[wave]You got... \n'Gain twice as much cash moneys from betting'",
+	"[wave]You got... \n'Gain twice as many cash moneys from betting'",
 	"[wave]You got... \n'+ 50 cash moneys!'",
 	"[wave]You got... \n'+ 20 cash moneys!'"
 ]

@@ -13,11 +13,17 @@
 [ext_resource type="Script" uid="uid://diq3crrldniv7" path="res://scenes/tool_manager.gd" id="10_7ly7e"]
 [ext_resource type="Texture2D" uid="uid://ij2hkhuswbn8" path="res://assets/sArrowHover.png" id="10_820de"]
 [ext_resource type="PackedScene" uid="uid://cyfvhiijxtlbi" path="res://scenes/explosion.tscn" id="11_fgq56"]
+[ext_resource type="AudioStream" uid="uid://68dmq5uhmqni" path="res://assets/click.wav" id="11_x677m"]
 [ext_resource type="PackedScene" uid="uid://5n3jcu6o786v" path="res://scenes/slow_zone.tscn" id="12_cm6q0"]
 [ext_resource type="PackedScene" uid="uid://cqilcxawd3b4m" path="res://scenes/banana_peel.tscn" id="13_juiru"]
 [ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="14_n88pt"]
+[ext_resource type="Script" uid="uid://d21vm2b30kayc" path="res://scenes/tool_uses_left.gd" id="18_820de"]
 
 [node name="RaceView" type="Node" unique_id=1821139247]
+
+[node name="Click" type="AudioStreamPlayer" parent="." unique_id=1561095517]
+stream = ExtResource("11_x677m")
+volume_db = -20.0
 
 [node name="Track1" parent="." unique_id=1394211933 instance=ExtResource("1_qhjtg")]
 
@@ -176,6 +182,28 @@ banana_scene = ExtResource("13_juiru")
 
 [node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
 
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1521485775 node_paths=PackedStringArray("tool_manager")]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 314.0
+offset_top = -122.0
+offset_right = 406.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_qhjtg")
+bbcode_enabled = true
+text = "aa"
+horizontal_alignment = 1
+vertical_alignment = 2
+script = ExtResource("18_820de")
+tool_manager = NodePath("../ToolManager")
+
 [connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]
 [connection signal="pressed" from="ButtonR" to="Control/CarouselContainer" method="_right"]
+[connection signal="pressed" from="ButtonR" to="Click" method="play"]
 [connection signal="pressed" from="ButtonL" to="Control/CarouselContainer" method="_left"]
+[connection signal="pressed" from="ButtonL" to="Click" method="play"]

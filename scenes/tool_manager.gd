@@ -21,9 +21,10 @@ var time_held: float = 0.0
 @export var banana_uses: int = 3
 @export var banana_scene: PackedScene
 
+var current_tool: int = 0
 
 func _physics_process(delta: float) -> void:
-	var current_tool: int = Global.tools[carousel_container.get_tool_number()]
+	current_tool = Global.tools[carousel_container.get_tool_number()]
 	
 	#region Gun tool
 	if current_tool == 0:
