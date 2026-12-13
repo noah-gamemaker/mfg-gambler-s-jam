@@ -19,6 +19,7 @@ var tool_descriptions: Array[String] = [
 	"Press left click to spawn a banana peel that can stun a glorble",
 ]
 var upgrade_amount: int = 5
+# [Color.YELLOW, Color.BLUE, Color.RED, Color.ORANGE, Color.PURPLE]
 var upgrade_desc: Array[String] = [
 	"[wave]You got... \n'Double cash moneys!'",
 	"[wave]You got... \n'Nothing!'",

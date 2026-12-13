@@ -22,9 +22,9 @@ script = ExtResource("1_iaony")
 
 [node name="SpinsLeft" type="RichTextLabel" parent="." unique_id=1349462481]
 layout_mode = 0
-offset_top = 211.0
-offset_right = 394.0
-offset_bottom = 323.0
+offset_top = 196.0
+offset_right = 159.0
+offset_bottom = 361.0
 theme = ExtResource("1_gq3fm")
 theme_override_colors/default_color = Color(0, 0.5137255, 0.039215688, 1)
 theme_override_font_sizes/normal_font_size = 40
