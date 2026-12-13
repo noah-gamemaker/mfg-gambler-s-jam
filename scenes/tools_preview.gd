@@ -23,6 +23,6 @@ func _ready() -> void:
 	
 	var i: int = 0
 	for child in h_box_container.get_children():
-		child.tool_number = Global.tools[i]
+		child.tool_number = i
 		i += 1
 		child.tool_ready()

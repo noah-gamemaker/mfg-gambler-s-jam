@@ -19,8 +19,11 @@
 [ext_resource type="PackedScene" uid="uid://cqilcxawd3b4m" path="res://scenes/banana_peel.tscn" id="13_juiru"]
 [ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="14_n88pt"]
 [ext_resource type="Texture2D" uid="uid://dhmbyj5fmkcho" path="res://assets/sCursor.png" id="14_wm38s"]
+[ext_resource type="PackedScene" uid="uid://52757jg6624l" path="res://scenes/apple.tscn" id="18_5awco"]
 [ext_resource type="Script" uid="uid://d21vm2b30kayc" path="res://scenes/tool_uses_left.gd" id="18_820de"]
 [ext_resource type="AudioStream" uid="uid://bhyyra6flyf0m" path="res://nikin-pop-up-something-160353.wav" id="18_wm38s"]
+[ext_resource type="PackedScene" uid="uid://bp8d7jr1wpxj4" path="res://scenes/barrier.tscn" id="19_iokao"]
+[ext_resource type="PackedScene" uid="uid://di4k5sxo1rav5" path="res://scenes/curse.tscn" id="20_pmo46"]
 
 [node name="RaceView" type="Node" unique_id=1821139247]
 
@@ -171,17 +174,21 @@ texture_pressed = ExtResource("9_x677m")
 texture_hover = ExtResource("10_820de")
 flip_h = true
 
-[node name="ToolManager" type="Node2D" parent="." unique_id=1680693429 node_paths=PackedStringArray("carousel_container", "race_view", "cursor", "track_collision")]
+[node name="ToolManager" type="Node2D" parent="." unique_id=1680693429 node_paths=PackedStringArray("carousel_container", "race_view", "cursor", "track_collision", "y_sort")]
 script = ExtResource("10_7ly7e")
 carousel_container = NodePath("../Control/CarouselContainer")
 race_view = NodePath("..")
 cursor = NodePath("../Cursor")
 track_collision = NodePath("../Track1/TrackCollision")
+y_sort = NodePath("../YSort")
 crosshair_sprite = ExtResource("13_cxjs2")
 cursor_sprite = ExtResource("14_wm38s")
 explosion_scene = ExtResource("11_fgq56")
 slowzone_scene = ExtResource("12_cm6q0")
 banana_scene = ExtResource("13_juiru")
+apple_scene = ExtResource("18_5awco")
+barricade_scene = ExtResource("19_iokao")
+curse_scene = ExtResource("20_pmo46")
 
 [node name="NikinPopUpSomething160353" type="AudioStreamPlayer" parent="ToolManager" unique_id=1128863551]
 stream = ExtResource("18_wm38s")

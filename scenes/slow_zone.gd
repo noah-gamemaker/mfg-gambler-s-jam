@@ -10,5 +10,5 @@ func _physics_process(delta: float) -> void:
 	var bodies = get_overlapping_bodies()
 	for body in bodies:
 		if body.is_in_group("Racer"):
-			if body.movement_speed > 30.0:
-				body.movement_speed = lerp(body.movement_speed, 30.0, 1.0 - exp(-20.0 * delta))
+			if body.movement_speed > 20.0:
+				body.movement_speed = lerp(body.movement_speed, 20.0, 1.0 - exp(-20.0 * delta))

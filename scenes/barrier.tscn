@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bp8d7jr1wpxj4"]
+
+[ext_resource type="Script" uid="uid://wo3nh6gj02vt" path="res://scenes/barrier.gd" id="1_8ilpk"]
+[ext_resource type="Texture2D" uid="uid://dlad18i7t0ydh" path="res://assets/sTool5.png" id="2_dlnxh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1iay1"]
+size = Vector2(128, 128)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1644220016]
+collision_mask = 2
+script = ExtResource("1_8ilpk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1995650396]
+position = Vector2(-3, 0)
+texture = ExtResource("2_dlnxh")
+offset = Vector2(0, -64)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=977865897]
+position = Vector2(-3, -64)
+shape = SubResource("RectangleShape2D_1iay1")

@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://di4k5sxo1rav5"]
+
+[ext_resource type="Script" uid="uid://cl0fm0iyatuw7" path="res://scenes/curse.gd" id="1_p36l8"]
+[ext_resource type="Texture2D" uid="uid://da30tggdgcict" path="res://assets/sSplash_strip6.png" id="2_p36l8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6r4ut"]
+radius = 70.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u0ogg"]
+atlas = ExtResource("2_p36l8")
+region = Rect2(0, 0, 140, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8wbg"]
+atlas = ExtResource("2_p36l8")
+region = Rect2(140, 0, 140, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wt6gv"]
+atlas = ExtResource("2_p36l8")
+region = Rect2(280, 0, 140, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1n2a"]
+atlas = ExtResource("2_p36l8")
+region = Rect2(420, 0, 140, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ymoyi"]
+atlas = ExtResource("2_p36l8")
+region = Rect2(560, 0, 140, 140)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l61po"]
+atlas = ExtResource("2_p36l8")
+region = Rect2(700, 0, 140, 140)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_csrje"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u0ogg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8wbg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wt6gv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1n2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ymoyi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l61po")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 30.0
+}]
+
+[node name="Curse" type="Area2D" unique_id=693867058 node_paths=PackedStringArray("animated_sprite_2d")]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_p36l8")
+animated_sprite_2d = NodePath("AnimatedSprite2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=774709822]
+shape = SubResource("CircleShape2D_6r4ut")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=923833456]
+position = Vector2(-1.4999981, -1.4999915)
+sprite_frames = SubResource("SpriteFrames_csrje")
+autoplay = "default"

@@ -34,6 +34,10 @@ var bet_amount: int = 0
 var colour: Color = Color.WHITE
 var race_finished_check: bool = false
 var stun: float = 0.0
+var speed_boost: float = 0.0
+var reverse_movement: float = 0.0
+
+var waypoints_got: Array[Area2D] = []
 
 var target_position_mod: Vector2 = Vector2.ZERO:
 	set = set_target_position_mod
@@ -60,7 +64,13 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	stun -= delta
+	speed_boost -= delta
+	var reverse_movement_prev = reverse_movement
+	reverse_movement -= delta
 	noise_timer -= delta
+	
+	if reverse_movement_prev > 0.0 && reverse_movement <= 0.0:
+		current_waypoint += 1
 	
 	if noise_timer <= 0.0:
 		noise_timer = randf_range(5.0, 16.0)
@@ -81,8 +91,12 @@ func _physics_process(delta: float) -> void:
 			glorble_noise_5.pitch_scale = randf_range(0.8, 1.2)
 			glorble_noise_5.play()
 	
-	movement_speed += randf_range(-5, 5)
-	movement_speed = clamp(movement_speed, 30.0, 120.0)
+	if speed_boost <= 0.0:
+		movement_speed += randf_range(-5, 5)
+		movement_speed = clamp(movement_speed, 30.0, 120.0)
+	else:
+		movement_speed += randf_range(-1, 7)
+		movement_speed = clamp(movement_speed, 60.0, 190.0)
 	
 	var anim_speed: float = movement_speed/60
 	
@@ -132,14 +146,27 @@ func _on_recalc_timer_timeout() -> void:
 	set_target_position(track.waypoints[current_waypoint].position+target_position_mod)
 
 func next_waypoint(waypoint: Area2D) -> void:
+	var unique_waypoint: bool = true
+	for i in waypoints_got.size():
+		if waypoint == waypoints_got[i]:
+			unique_waypoint = false
+	
+	if unique_waypoint:
+		waypoints_got.append(waypoint)
 	if waypoint == track.waypoints[current_waypoint]:
-		if waypoint.is_in_group("Finish Waypoint") && !race_finished_check:
+		if waypoint.is_in_group("Finish Waypoint") && !race_finished_check && waypoints_got.size() == 7:
 			race_finished()
 		else:
-			current_waypoint += 1
-			if current_waypoint >= track.waypoints.size():
-				current_waypoint = 0
-			_on_recalc_timer_timeout()
+			if reverse_movement <= 0.0:
+				current_waypoint += 1
+				if current_waypoint >= track.waypoints.size():
+					current_waypoint = 0
+				_on_recalc_timer_timeout()
+			else:
+				current_waypoint -= 1
+				if current_waypoint >= track.waypoints.size():
+					current_waypoint = 0
+				_on_recalc_timer_timeout()
 
 
 func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
