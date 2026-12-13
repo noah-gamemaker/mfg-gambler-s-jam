@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://16ki6drjek5i" path="res://assets/sExplosion_strip6.png" id="1_17npe"]
 [ext_resource type="Script" uid="uid://v58mwca604pk" path="res://scenes/explosion.gd" id="1_nfeox"]
+[ext_resource type="AudioStream" uid="uid://b2rc0uxqomibu" path="res://assets/freesound_community-small-explosion-106769.mp3" id="3_aw4cw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nfeox"]
 atlas = ExtResource("1_17npe")
@@ -69,6 +70,11 @@ frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779042993]
 shape = SubResource("RectangleShape2D_17npe")
+
+[node name="FreesoundCommunitySmallExplosion106769" type="AudioStreamPlayer" parent="." unique_id=1001341636]
+stream = ExtResource("3_aw4cw")
+volume_db = -20.0
+autoplay = true
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

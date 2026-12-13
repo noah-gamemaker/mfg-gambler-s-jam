@@ -15,9 +15,12 @@
 [ext_resource type="PackedScene" uid="uid://cyfvhiijxtlbi" path="res://scenes/explosion.tscn" id="11_fgq56"]
 [ext_resource type="AudioStream" uid="uid://68dmq5uhmqni" path="res://assets/click.wav" id="11_x677m"]
 [ext_resource type="PackedScene" uid="uid://5n3jcu6o786v" path="res://scenes/slow_zone.tscn" id="12_cm6q0"]
+[ext_resource type="Texture2D" uid="uid://68pft5p8d6yv" path="res://assets/sCursor_1.png" id="13_cxjs2"]
 [ext_resource type="PackedScene" uid="uid://cqilcxawd3b4m" path="res://scenes/banana_peel.tscn" id="13_juiru"]
 [ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="14_n88pt"]
+[ext_resource type="Texture2D" uid="uid://dhmbyj5fmkcho" path="res://assets/sCursor.png" id="14_wm38s"]
 [ext_resource type="Script" uid="uid://d21vm2b30kayc" path="res://scenes/tool_uses_left.gd" id="18_820de"]
+[ext_resource type="AudioStream" uid="uid://bhyyra6flyf0m" path="res://nikin-pop-up-something-160353.wav" id="18_wm38s"]
 
 [node name="RaceView" type="Node" unique_id=1821139247]
 
@@ -174,24 +177,31 @@ carousel_container = NodePath("../Control/CarouselContainer")
 race_view = NodePath("..")
 cursor = NodePath("../Cursor")
 track_collision = NodePath("../Track1/TrackCollision")
+crosshair_sprite = ExtResource("13_cxjs2")
+cursor_sprite = ExtResource("14_wm38s")
 explosion_scene = ExtResource("11_fgq56")
 slowzone_scene = ExtResource("12_cm6q0")
 banana_scene = ExtResource("13_juiru")
+
+[node name="NikinPopUpSomething160353" type="AudioStreamPlayer" parent="ToolManager" unique_id=1128863551]
+stream = ExtResource("18_wm38s")
+volume_db = -20.0
 
 [node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("14_n88pt")]
 
 [node name="MoneyCountLabel" parent="." unique_id=177374594 instance=ExtResource("4_ngonc")]
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1521485775 node_paths=PackedStringArray("tool_manager")]
+z_index = 10
 anchors_preset = -1
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = 314.0
-offset_top = -122.0
+offset_top = -135.0
 offset_right = 406.0
-offset_bottom = -74.0
+offset_bottom = -87.0
 grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("2_qhjtg")
@@ -203,7 +213,7 @@ script = ExtResource("18_820de")
 tool_manager = NodePath("../ToolManager")
 
 [connection signal="timeout" from="RacerResultLabel/Timer" to="RacerResultLabel" method="_on_timer_timeout"]
-[connection signal="pressed" from="ButtonR" to="Control/CarouselContainer" method="_right"]
 [connection signal="pressed" from="ButtonR" to="Click" method="play"]
-[connection signal="pressed" from="ButtonL" to="Control/CarouselContainer" method="_left"]
+[connection signal="pressed" from="ButtonR" to="Control/CarouselContainer" method="_right"]
 [connection signal="pressed" from="ButtonL" to="Click" method="play"]
+[connection signal="pressed" from="ButtonL" to="Control/CarouselContainer" method="_left"]

@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bjhnbqgvcuthi"]
+
+[ext_resource type="Theme" uid="uid://553r3fwnkxle" path="res://assets/menu_theme.tres" id="1_jqsqd"]
+[ext_resource type="PackedScene" uid="uid://bw4jqetrvmq2d" path="res://scenes/bg.tscn" id="2_fd02c"]
+[ext_resource type="Script" uid="uid://21hi5qltx7ac" path="res://scenes/you_lose.gd" id="2_r002i"]
+[ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="3_r002i"]
+[ext_resource type="Script" uid="uid://o68fyrtdrses" path="res://scenes/back_to_menu.gd" id="4_jqsqd"]
+[ext_resource type="FontFile" uid="uid://buwdtoxvtld3d" path="res://assets/Peaberry-Base.otf" id="5_6jyrg"]
+[ext_resource type="PackedScene" uid="uid://gl7ou6jsikt" path="res://scenes/cursor.tscn" id="6_8domp"]
+
+[node name="You lose" type="Control" unique_id=109281845]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jqsqd")
+script = ExtResource("2_r002i")
+
+[node name="Bg" parent="." unique_id=1256501603 instance=ExtResource("2_fd02c")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 73.0
+offset_top = 265.0
+offset_right = 886.0
+offset_bottom = 265.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1022199489]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -185.0
+offset_right = 10.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=792221974]
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Control" type="Control" parent="PanelContainer/VBoxContainer" unique_id=717825261]
+layout_mode = 2
+
+[node name="PlayButton" parent="PanelContainer/VBoxContainer/Control" unique_id=1712757947 instance=ExtResource("3_r002i")]
+layout_mode = 0
+offset_left = 330.0
+offset_top = 31.0
+offset_right = 630.0
+offset_bottom = 131.0
+size_flags_horizontal = 4
+text = "Back to menu"
+script = ExtResource("4_jqsqd")
+
+[node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer/Control" unique_id=1372240342]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -196.0
+offset_right = 862.0
+offset_bottom = -1.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_jqsqd")
+theme_override_colors/default_color = Color(0.85490197, 0.14117648, 0.14117648, 1)
+theme_override_colors/font_outline_color = Color(0.5176471, 0.07058824, 0.32156864, 1)
+theme_override_fonts/normal_font = ExtResource("5_6jyrg")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[wave]No money left..."
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" parent="." unique_id=1940987316 instance=ExtResource("6_8domp")]
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Control/PlayButton" to="PanelContainer/VBoxContainer/Control/PlayButton" method="_on_pressed"]

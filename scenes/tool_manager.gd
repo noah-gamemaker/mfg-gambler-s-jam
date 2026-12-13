@@ -1,11 +1,15 @@
 extends Node2D
 
+@onready var nikin_pop_up_something_160353: AudioStreamPlayer = $NikinPopUpSomething160353
+
 @export var carousel_container: CarouselContainer
 @export var race_view: Node
 @export var cursor: Area2D
 @export var track_collision: Area2D
 
 # Gun tool variables
+@export var crosshair_sprite: Texture
+@export var cursor_sprite: Texture
 @export var gun_uses: int = 1
 @export var time_to_hold: float = 1.0
 var time_held: float = 0.0
@@ -24,12 +28,17 @@ var time_held: float = 0.0
 var current_tool: int = 0
 
 func _physics_process(delta: float) -> void:
+	cursor.sprite_2d.texture = cursor_sprite
+	
 	current_tool = Global.tools[carousel_container.get_tool_number()]
 	
 	#region Gun tool
 	if current_tool == 0:
 		if Input.is_action_pressed("left click") && gun_uses > 0:
+			cursor.sprite_2d.texture = crosshair_sprite
 			time_held += delta
+			nikin_pop_up_something_160353.pitch_scale = randf_range(0.3, 0.6)
+			nikin_pop_up_something_160353.play()
 		else:
 			time_held = 0.0
 		
@@ -44,6 +53,8 @@ func _physics_process(delta: float) -> void:
 	#region Slow zone tool
 	if current_tool == 1:
 		if Input.is_action_just_pressed("left click") && slowzone_uses > 0 && cursor.overlaps_area(track_collision):
+			nikin_pop_up_something_160353.pitch_scale = randf_range(0.8, 1.2)
+			nikin_pop_up_something_160353.play()
 			slowzone_uses -= 1
 			var new_slowzone = slowzone_scene.instantiate()
 			race_view.add_child(new_slowzone)
@@ -53,6 +64,8 @@ func _physics_process(delta: float) -> void:
 	#region Banana peel tool
 	if current_tool == 2:
 		if Input.is_action_just_pressed("left click") && banana_uses > 0 && cursor.overlaps_area(track_collision):
+			nikin_pop_up_something_160353.pitch_scale = randf_range(0.8, 1.2)
+			nikin_pop_up_something_160353.play()
 			banana_uses -= 1
 			var new_banana = banana_scene.instantiate()
 			race_view.add_child(new_banana)

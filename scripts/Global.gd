@@ -14,7 +14,7 @@ var tool_textures: Array[Texture2D] = [
 	load("res://assets/sTool3.png"),
 ]
 var tool_descriptions: Array[String] = [
-	"Hold left click to charge up and shoot a bullet at the crosshair\n1 Use",
+	"Hold left click to charge up and shoot an exploding grenade\n1 Use",
 	"Press left click to spawn a zone that makes all glorbles in it have 50% speed reduction\n2 Uses",
 	"Press left click to spawn a banana peel that can stun a glorble\n3 Uses",
 ]

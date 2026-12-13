@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://co10dqw8l60fw"]
 
+[ext_resource type="PackedScene" uid="uid://bw4jqetrvmq2d" path="res://scenes/bg.tscn" id="1_akvhr"]
 [ext_resource type="Script" uid="uid://d1v6hq02t30gq" path="res://scripts/betting_racer_parent.gd" id="2_4jk4y"]
 [ext_resource type="Script" uid="uid://bdcl5wd3acr3v" path="res://scripts/carousel_container.gd" id="2_lheyw"]
 [ext_resource type="PackedScene" uid="uid://clxhu3mqg6bf7" path="res://scenes/betting_racer.tscn" id="3_lheyw"]
@@ -16,6 +17,20 @@
 [ext_resource type="AudioStream" uid="uid://68dmq5uhmqni" path="res://assets/click.wav" id="14_rut32"]
 
 [node name="BettingMenu" type="Node2D" unique_id=1449966170]
+
+[node name="Bg" parent="." unique_id=1256501603 instance=ExtResource("1_akvhr")]
+z_index = -5
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 73.0
+offset_top = 265.0
+offset_right = 886.0
+offset_bottom = 265.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="Control" type="Control" parent="." unique_id=414928907]
 layout_mode = 3

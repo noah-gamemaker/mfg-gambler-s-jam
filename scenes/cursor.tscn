@@ -5,9 +5,10 @@
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7ugn"]
 
-[node name="Cursor" type="Area2D" unique_id=1940987316]
+[node name="Cursor" type="Area2D" unique_id=1940987316 node_paths=PackedStringArray("sprite_2d")]
 z_index = 4096
 script = ExtResource("1_s0nli")
+sprite_2d = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2141911037]
 position = Vector2(23, 24)
