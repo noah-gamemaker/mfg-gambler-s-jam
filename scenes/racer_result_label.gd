@@ -22,8 +22,16 @@ func _physics_process(delta: float) -> void:
 			", Lost ", abs(results_racer_money_gained[i]), "$\n")
 			
 		text += str(results_racer_text[i], "\n")
+		
+	var could_finish: int = 0
+	var actually_finished: int = 0
+	for racer in get_tree().get_nodes_in_group("Racer"):
+		if racer.bet_amount == 0 or racer.race_finished_check:
+			could_finish += 1
+		if racer.race_finished_check:
+			actually_finished += 1
 	
-	if !started_timer && results_racer_text.size() == get_tree().get_nodes_in_group("Racer").size():
+	if !started_timer && could_finish == get_tree().get_nodes_in_group("Racer").size() && actually_finished > 0:
 		timer.start()
 		started_timer = true
 
