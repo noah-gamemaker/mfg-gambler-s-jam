@@ -17,7 +17,7 @@ var tool_textures: Array[Texture2D] = [
 	load("res://assets/sTool6.png"),
 ]
 var tool_descriptions: Array[String] = [
-	"Hold left click to charge up and shoot an exploding grenade\n1 Use",
+	"Hold left click to charge up an exploding grenade\n1 Use",
 	"Press left click to spawn a zone that slows down all glorbles in it\n2 Uses",
 	"Press left click to spawn a banana peel that can stun a glorble\n3 Uses",
 	"Press left click to spawn an apple that can give a speed boost to a glorble\n2 Uses",
@@ -29,9 +29,9 @@ var upgrade_amount: int = 5
 var upgrade_desc: Array[String] = [
 	"[wave]You got... \n'Your money back!'",
 	"[wave]You got... \n'Nothing!'",
-	"[wave]You got... \n'Gain twice as many cash moneys from betting!'",
-	"[wave]You got... \n'+ 10 cash moneys!'",
-	"[wave]You got... \n'+ 20 cash moneys!'"
+	"[wave]You got... \n'Gain twice as much money from betting!'",
+	"[wave]You got... \n'+ 10 money!'",
+	"[wave]You got... \n'+ 20 money!'"
 ]
 
 var upgrade_script: Array[Callable] = [

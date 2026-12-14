@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dvyvmre6ht6v0" path="res://scenes/upgrade_wheel_desc.tscn" id="5_frpvm"]
 [ext_resource type="PackedScene" uid="uid://5b4dc8pp3epr" path="res://scenes/money_count.tscn" id="6_b4qyv"]
 [ext_resource type="Script" uid="uid://cms33qqewcfkt" path="res://scenes/spin_cost.gd" id="6_slby3"]
-[ext_resource type="Texture2D" uid="uid://cnvkn1s4dydu8" path="res://assets/sWheel.png" id="9_ag2yl"]
+[ext_resource type="Texture2D" uid="uid://b163oa5d83j4o" path="res://assets/sWheel.png" id="9_ag2yl"]
 [ext_resource type="FontFile" uid="uid://buwdtoxvtld3d" path="res://assets/Peaberry-Base.otf" id="9_koegi"]
 [ext_resource type="PackedScene" uid="uid://d3csotbkmre35" path="res://scenes/play_button.tscn" id="10_cepjj"]
 [ext_resource type="Script" uid="uid://dj2c3knb511gu" path="res://scenes/play_button_tools.gd" id="11_cepjj"]

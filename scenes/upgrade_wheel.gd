@@ -77,9 +77,14 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	var angle: float = 360/Global.upgrade_amount
 	var colors: Array[Color] = [Color.YELLOW, Color.BLUE, Color.RED, Color.ORANGE, Color.PURPLE]
+	draw_circle(Vector2.ZERO, 185, Color.BLACK, true, 370, false)
 	draw_circle(Vector2.ZERO, 180, Color.WHITE, true, 360, false)
 	for i in Global.upgrade_amount:
-		draw_arc(Vector2.ZERO, 75, deg_to_rad(angle*i), deg_to_rad((angle + 0.5) * (i + 1)), 50, colors[i], 150)
+		draw_arc(Vector2.ZERO, 75, deg_to_rad(angle*i), deg_to_rad((angle) * (i + 1)), 50, colors[i], 150)
+	
+	for i in Global.upgrade_amount:
+		draw_line(Vector2.ZERO, Vector2(cos(deg_to_rad(angle * i)) * 150, sin(deg_to_rad(angle * i)) * 150), Color.BLACK, 5)
+	draw_circle(Vector2.ZERO, 150, Color.BLACK, false, 5, false)
 	
 func _on_button_pressed() -> void:
 	if Global.cash_moneys >= 8 && spins_left > 0:

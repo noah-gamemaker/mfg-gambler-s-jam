@@ -42,6 +42,7 @@ var current_tool: int = 0
 
 func _physics_process(delta: float) -> void:
 	cursor.sprite_2d.texture = cursor_sprite
+	cursor.sprite_2d.offset = Vector2(0, 0)
 	
 	current_tool = Global.tools[carousel_container.get_tool_number()]
 	
@@ -49,6 +50,7 @@ func _physics_process(delta: float) -> void:
 	if current_tool == 0:
 		if Input.is_action_pressed("left click") && gun_uses > 0:
 			cursor.sprite_2d.texture = crosshair_sprite
+			cursor.sprite_2d.offset = Vector2(-23, -24)
 			time_held += delta
 			nikin_pop_up_something_160353.pitch_scale = randf_range(0.3, 0.6)
 			nikin_pop_up_something_160353.play()

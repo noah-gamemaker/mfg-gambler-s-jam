@@ -16,6 +16,8 @@
 [ext_resource type="AudioStream" uid="uid://b1celnh0gtdf3" path="res://assets/footstep_4.wav" id="5_omip6"]
 [ext_resource type="AudioStream" uid="uid://b7cvn0okw5o40" path="res://assets/glorble_noise_4.wav" id="5_to8cq"]
 [ext_resource type="AudioStream" uid="uid://dpptsldfeap32" path="res://assets/glorble_noise_5.wav" id="6_2fgw3"]
+[ext_resource type="Script" uid="uid://cbm3qhpuk54j0" path="res://scenes/outline.gd" id="15_2fgw3"]
+[ext_resource type="Script" uid="uid://dpicvf2davk62" path="res://scenes/animated_sprite_2d.gd" id="17_s1oqd"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3dei2"]
 atlas = ExtResource("2_lwnh1")
@@ -198,11 +200,13 @@ volume_db = -10.0
 stream = ExtResource("5_omip6")
 volume_db = -10.0
 
-[node name="Outline" type="AnimatedSprite2D" parent="." unique_id=809365631]
+[node name="Outline" type="AnimatedSprite2D" parent="." unique_id=809365631 node_paths=PackedStringArray("animated_sprite_2d")]
 modulate = Color(0, 0, 0, 1)
 position = Vector2(-1, -12)
 sprite_frames = SubResource("SpriteFrames_nlnpb")
 animation = &"walk"
+script = ExtResource("15_2fgw3")
+animated_sprite_2d = NodePath("../AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11262606]
 sprite_frames = SubResource("SpriteFrames_g4v7s")
@@ -210,6 +214,7 @@ animation = &"walk"
 autoplay = "walk"
 frame_progress = 0.07065734
 offset = Vector2(-1, -12)
+script = ExtResource("17_s1oqd")
 
 [node name="RecalcTimer" type="Timer" parent="." unique_id=1262599260]
 wait_time = 0.1

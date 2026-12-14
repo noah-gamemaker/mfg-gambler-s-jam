@@ -105,7 +105,6 @@ func _physics_process(delta: float) -> void:
 	
 	outline.play("walk", anim_speed)
 	animated_sprite_2d.play("walk", anim_speed)
-	outline.frame = animated_sprite_2d.frame
 	
 	if animated_sprite_2d.frame_changed:
 		if animated_sprite_2d.frame == 1 or animated_sprite_2d.frame == 5:
